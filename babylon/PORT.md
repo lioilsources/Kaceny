@@ -3,7 +3,7 @@
 Webový klient Kačen v TypeScriptu nad Babylon.js. Zdroj pravdy je Flutter appka v kořeni repa
 (pravidla v `lib/config/` a `lib/game/logic/`). Plán: `DevConventions/Prompts/06-PLAN-babylon-web.md`,
 kostra ze šablony `DevConventions/templates/babylon`, vzor: `ChrestysSkatepark/babylon` (RattleRamp).
-Stav: **F1 (pravidla)**. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
+Stav: **F2 (obrazovky)**. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
 
 ## Úrovně parity
 
@@ -40,35 +40,35 @@ Stav: **F1 (pravidla)**. Hostování: GitHub Pages repa, hra pod `/play/`, `docs
 
 | Dart | ř. | TS | Stav |
 |---|---|---|---|
-| `kaceny_game.dart` | 389 | `rules/round.ts` (průběh kola, spawn, střelba) + `game/main.ts` (smyčka, vstup) | F0 bez pauzy a edge kachny |
+| `kaceny_game.dart` | 389 | `rules/round.ts` (průběh kola, spawn, střelba, pauza) + `game/main.ts` (smyčka, vstup) | F2 |
 | `components/duck_component.dart` | 170 | `rules/round.ts` (`Duck`: let, pád, únik) + `game/scene.ts` | F0 |
 | `components/target_component.dart` | 34 | `Duck` implementuje `HitTarget` | F0 |
-| `components/edge_duck_component.dart` | 156 | `rules/edge-duck.ts` + scéna | F2 |
+| `components/edge_duck_component.dart` | 156 | `rules/edge-duck.ts`, kreslí se na FX canvas s ořezem (viz Odchylky 6) | F2 |
 | `components/effects.dart` | 148 | `ui/fx.ts` (kroužek, body) | F0; peří F3 |
 | `components/scenery.dart` | 223 | `ui/backdrop.ts` | F0 obloha, slunce, kopce, voda; mraky a rákosí F3 |
-| `components/debug_overlay.dart` | 76 | `?debug` | F2 |
-| `render/duck_painter.dart` | 216 | `ui/duck-paint.ts` (`DuckPainter` 1:1), `EdgeDuckPainter` v F2 | F0 |
+| `components/debug_overlay.dart` | 76 | `ui/debug.ts`, zapíná `?debug` | F2 |
+| `render/duck_painter.dart` | 216 | `ui/duck-paint.ts` (`DuckPainter` a `EdgeDuckPainter` 1:1) | F2 |
 | `hud_state.dart` | 19 | `ui/hud.ts` (`HudState`) | F0 |
 
 ### Flutter UI (`lib/ui/`, 1 566 ř.) → `src/ui/` (DOM + CSS)
 
 | Dart | ř. | Stav |
 |---|---|---|
-| `hud.dart` | 274 | F0 základ (čas, skóre, combo, pás nábojů, přebíjení); pulz odpočtu F2 |
-| `game_screen.dart` | 172 | F0 vstup na pointer-down; pauza F2 |
-| `game_over_overlay.dart` | 223 | F0 jednoduchá karta; plná F2 |
-| `menu_screen.dart` | 168 | F2 |
-| `pause_overlay.dart` | 52 | F2 |
-| `settings_screen.dart` | 48 | F2 (automatické přebití, zvuk) |
+| `hud.dart` | 274 | `ui/hud.ts`: čas, skóre, combo, pás nábojů, přebíjení, pulz odpočtu, tlačítko pauzy (F2) |
+| `game_screen.dart` | 172 | vstup na pointer-down; pauza tlačítkem, Esc/P a při opuštění karty (F2) |
+| `game_over_overlay.dart` | 223 | `ui/screens.ts`: skóre, nový rekord, nejlepší, přesnost, série, Znovu, Menu (F2); iniciály do žebříčku F3 |
+| `menu_screen.dart` | 168 | `ui/screens.ts` + `ui/menu-art.ts` (kachny a vykukující hlava), bez skinů a žebříčku do F3 (F2) |
+| `pause_overlay.dart` | 52 | `ui/screens.ts` (F2) |
+| `settings_screen.dart` | 48 | automatické přebíjení (F2); zvuk a vibrace přibydou s audiem v F3 |
 | `skins_screen.dart` | 440 | F3, bez nákupů |
 | `leaderboard_screen.dart` | 138 | F3 jen místní žebříček |
-| `theme.dart` | 51 | CSS proměnné |
+| `theme.dart` | 51 | CSS proměnné v `ui/style.css` |
 
 ### Služby (`lib/services/`, 576 ř.)
 
 | Dart | Web |
 |---|---|
-| `settings.dart` (shared_preferences) | `localStorage` (F2) |
+| `settings.dart` (shared_preferences) | `ui/settings.ts`, `localStorage` (F2); bez úložiště hraje s výchozími |
 | `sfx.dart`, `sfx_catalog.dart` (flame_audio) | Web Audio, stejné WAV (F3) |
 | `haptics.dart` | `navigator.vibrate` kde je, jinak nic (F3) |
 | `leaderboard/local_leaderboard.dart` | `localStorage` (F3) |
@@ -156,3 +156,13 @@ Měření na telefonu zbývá.
 4. **Paleta** se čte ze zdrojáku `palette.dart` (`dart:ui` v Dart VM nejde spustit), ne z dumpu. Hlídá ji `config-sync`.
 5. **Kořen repa:** Flutter appka je v kořeni, ne v podsložce. Šablona s tím zatím nepočítá; cesty v `web.yml`
    a `copy-assets.ts` jsou upravené ručně.
+6. **Kachna z okraje na FX canvasu:** Flame ji kreslí s `clipRect` na hrací plochu a s prioritou nad kachnami. Na webu
+   jde na 2D canvas nad Babylonem (pod kroužky a body), kde je ořez zadarmo a hlava se překresluje každý snímek
+   (mrkání, omámení). Pořadí tahů z `Random` je stejné, jen poloha podél okraje se táhne hned v konstruktoru,
+   ne v `onLoad` o krok později; spawner (zlaté vektory) to neovlivní.
+7. **Nejlepší skóre** na kartě konce kola bere F2 z `localStorage`, v appce z místního žebříčku. V F3 ho nahradí žebříček.
+
+## Odkazy
+
+`?debug` (FPS, hitboxy, výstřely s kompenzací zpoždění), `?seed=<n>` (opakovatelné kolo, přeskočí menu),
+`?play` (rovnou do kola).
