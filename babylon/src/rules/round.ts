@@ -1,7 +1,8 @@
 // One round of Kačeny without Flame: the pure part of lib/game/kaceny_game.dart (round flow,
 // spawning, shooting, reload) and of components/duck_component.dart (flying, falling, escaping).
 // Stepped by the game at a fixed rate; the view reads `ducks` and drains `events`.
-// Not yet ported (F2): the edge duck, feathers/popups are only events here.
+// Feathers and popups are only events here.
+import { EdgeDuck, type Rect } from './edge-duck';
 import { FlightPath } from './flight-path';
 import { reloadS, reloadSwipeMaxAngleRad, spriteRadius, type DuckKind, type DuckSpec, type GameConfig } from './game-config';
 import { HitResolver, type HitTarget } from './hit-resolver';
@@ -20,8 +21,8 @@ export type RoundPhase = 'playing' | 'paused' | 'over';
 export const FLAP_FRAMES = 3;
 
 export type RoundEvent =
-  | { type: 'shot'; at: Vec; hit: false }
-  | { type: 'shot'; at: Vec; hit: true; duck: Duck; gained: number; precise: boolean; multiplier: number }
+  | { type: 'shot'; at: Vec; time: number; hit: false }
+  | { type: 'shot'; at: Vec; time: number; hit: true; target: Target; gained: number; precise: boolean; multiplier: number }
   | { type: 'dry' }
   | { type: 'reload' }
   | { type: 'reloaded' }
@@ -32,6 +33,7 @@ let nextId = 1;
 
 export class Duck implements HitTarget {
   readonly id = nextId++;
+  readonly isBig = false;
   readonly spriteRadius: number;
   readonly history: PositionHistory;
   readonly position: Vec;
@@ -115,6 +117,9 @@ export class Duck implements HitTarget {
   }
 }
 
+/** Anything a shot can hit: a flying duck or the edge duck. */
+export type Target = Duck | EdgeDuck;
+
 export interface RoundResult {
   score: number;
   shots: number;
@@ -127,8 +132,9 @@ export class Round {
   readonly magazine: Magazine;
   readonly spawner: Spawner;
   readonly swipe: ReloadSwipeDetector;
-  readonly resolver: HitResolver<Duck>;
+  readonly resolver: HitResolver<Target>;
   ducks: Duck[] = [];
+  edgeDuck: EdgeDuck | null = null;
   events: RoundEvent[] = [];
   phase: RoundPhase = 'playing';
   /** Game time, the time base of every position history. */
@@ -139,16 +145,19 @@ export class Round {
   private lastBeep = -1;
   private lastShotWall: number | null = null;
 
-  constructor(readonly config: GameConfig, readonly random: GameRandom, public width: number, public height: number, public bottomInset = 0) {
+  constructor(readonly config: GameConfig, readonly random: GameRandom, public width: number, public height: number, public bottomInset = 0, public topInset = 0) {
     this.score = new ScoreKeeper(config);
     this.magazine = new Magazine(config.magazineSize, reloadS(config));
     this.spawner = new Spawner(config, random);
     this.swipe = new ReloadSwipeDetector(config.reloadSwipeMinPt, reloadSwipeMaxAngleRad(config));
-    this.resolver = new HitResolver(config, () => this.ducks);
+    this.resolver = new HitResolver<Target>(config, () => this.targets);
   }
 
   /** Lowest y a target may reach; below it is the ammo belt. */
   get playBottom(): number { return this.height - this.config.bottomSafeZonePt - this.bottomInset; }
+  /** Where the edge duck can appear: between the top HUD and the ammo belt. */
+  get edgeArea(): Rect { return { left: 0, top: this.topInset + this.config.topHudPt, right: this.width, bottom: this.playBottom }; }
+  get targets(): Target[] { return this.edgeDuck ? [...this.ducks, this.edgeDuck] : this.ducks; }
   get timeLeft(): number { return Math.max(0, Math.ceil(this.config.roundSeconds - this.elapsed)); }
   get result(): RoundResult {
     const s = this.score;
@@ -157,6 +166,7 @@ export class Round {
 
   restart(): void {
     this.ducks = [];
+    this.edgeDuck = null;
     this.events = [];
     this.score.reset();
     this.magazine.reset();
@@ -166,6 +176,16 @@ export class Round {
     this.lastBeep = -1;
     this.lastShotWall = null;
     this.phase = 'playing';
+  }
+
+  pause(): void {
+    if (this.phase !== 'playing') return;
+    this.phase = 'paused';
+    this.swipe.clear();
+  }
+
+  resume(): void {
+    if (this.phase === 'paused') this.phase = 'playing';
   }
 
   step(dt: number): void {
@@ -183,6 +203,10 @@ export class Round {
     }
     for (const d of this.ducks) d.update(dt, this.clock, this.playBottom);
     this.ducks = this.ducks.filter((d) => !d.removed);
+    if (this.edgeDuck) {
+      this.edgeDuck.update(dt, this.clock);
+      if (this.edgeDuck.removed) this.edgeDuck = null;
+    }
     if (this.elapsed >= this.config.roundSeconds) {
       this.phase = 'over';
       this.swipe.clear();
@@ -192,13 +216,14 @@ export class Round {
 
   private spawn(dt: number): void {
     const flying = this.ducks.filter((d) => d.state === 'flying').length;
-    const plan = this.spawner.update(dt, this.elapsed, flying, false);
+    const plan = this.spawner.update(dt, this.elapsed, flying, this.edgeDuck !== null);
     for (const kind of plan.ducks) {
       const spec = this.config.ducks[kind];
       const r = spec.heightPt * 0.62; // wing reach
       const path = FlightPath.random(this.random, spec.paths, -spec.heightPt, this.spawner.speedFor(kind, this.elapsed), r, this.width - r);
       this.ducks.push(new Duck(kind, spec, path, this.config, this.random));
     }
+    if (plan.edgeDuck) this.edgeDuck = new EdgeDuck(this.config.edge, this.config, this.random, this.edgeArea, this.clock);
   }
 
   // ---- Input -------------------------------------------------------------
@@ -241,11 +266,11 @@ export class Round {
     const r = this.resolver.resolve(p, shotTime);
     if (r === null) {
       this.score.miss();
-      this.events.push({ type: 'shot', at: p, hit: false });
+      this.events.push({ type: 'shot', at: p, time: shotTime, hit: false });
     } else {
       const gained = this.score.hit(r.target.points, r.precise);
       r.target.onShot();
-      this.events.push({ type: 'shot', at: p, hit: true, duck: r.target, gained, precise: r.precise, multiplier: this.score.multiplier });
+      this.events.push({ type: 'shot', at: p, time: shotTime, hit: true, target: r.target, gained, precise: r.precise, multiplier: this.score.multiplier });
     }
     if (this.magazine.empty && this.autoReload) this.requestReload();
   }

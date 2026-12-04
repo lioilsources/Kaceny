@@ -45,7 +45,8 @@ export class FxLayer {
     this.items = this.items.filter((f) => f.t < (f.kind === 'ring' ? RING_LIFE : POPUP_LIFE));
   }
 
-  draw(): void {
+  /** [under] paints below the effects (the edge duck), [over] above them (?debug). */
+  draw(under?: (g: CanvasRenderingContext2D) => void, over?: (g: CanvasRenderingContext2D) => void): void {
     const { canvas, g } = this;
     const dpr = devicePixelRatio;
     const w = canvas.clientWidth;
@@ -56,6 +57,7 @@ export class FxLayer {
     }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
+    under?.(g);
     for (const f of this.items) {
       if (f.kind === 'ring') {
         const k = Math.min(1, f.t / RING_LIFE);
@@ -83,5 +85,6 @@ export class FxLayer {
         g.restore();
       }
     }
+    over?.(g);
   }
 }

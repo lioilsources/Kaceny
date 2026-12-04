@@ -1,21 +1,67 @@
-html, body { margin: 0; height: 100%; background: #7EC8F0; color: #fff; overflow: hidden; touch-action: none;
+/* lib/ui/theme.dart: cream, ink, orange buttons; white HUD text with a soft shadow. */
+:root { --cream: #FFF6E3; --ink: #2B2118; --orange: #F28C28; --orange-dark: #C4630F; --scrim: rgba(0, 0, 0, 0.7);
+  --pill: rgba(0, 0, 0, 0.4); --red: #E5402F; --sky-top: #7EC8F0; --sky-bottom: #FCE6B8; }
+html, body { margin: 0; height: 100%; background: var(--sky-top); color: #fff; overflow: hidden; touch-action: none;
   user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; }
 #game, #fx { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
 #fx { pointer-events: none; }
-.hud { position: fixed; pointer-events: none; font-weight: 800; }
-#top { top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
-.pill { background: rgba(0, 0, 0, 0.35); border-radius: 20px; padding: 6px 14px; font-size: 22px; font-variant-numeric: tabular-nums; }
-#time.hurry { background: rgba(229, 57, 53, 0.85); }
-#mult { color: #FFC94D; margin-right: 6px; font-size: 18px; }
+[hidden] { display: none !important; }
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hud { position: fixed; pointer-events: none; font-weight: 900; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+#top { top: env(safe-area-inset-top, 0); left: 0; right: 0; height: 52px; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 12px; }
+#top .right { display: flex; align-items: center; gap: 8px; }
+.pill { background: var(--pill); border-radius: 20px; padding: 6px 14px; font-size: 22px; font-variant-numeric: tabular-nums;
+  display: inline-block; }
+#time.hurry { background: rgba(229, 64, 47, 0.9); animation: pulse 1s ease-out; }
+@keyframes pulse { 0% { transform: scale(1.25); } 40%, 100% { transform: scale(1); } }
+#mult { color: #FFC94D; font-size: 18px; }
+.icon { pointer-events: auto; width: 40px; height: 40px; border-radius: 20px; border: 0; padding: 8px; background: var(--pill);
+  color: #fff; display: inline-flex; }
+.icon svg { width: 100%; height: 100%; fill: currentColor; }
+.icon.dark { background: none; color: var(--ink); }
 #belt { bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.18); }
 .shells { display: flex; gap: 6px; }
-.shells i { width: 12px; height: 30px; border-radius: 4px 4px 2px 2px; background: linear-gradient(#E53935 60%, #C9A227 60%); }
+.shells i { width: 12px; height: 30px; border-radius: 4px 4px 2px 2px; background: linear-gradient(#C8372D 60%, #D9A441 60%); }
 .shells i.spent { opacity: 0.2; }
 #reload { position: absolute; left: 20%; right: 20%; bottom: 8px; height: 4px; background: rgba(255,255,255,0.3); }
 #reload::after { content: ''; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #fff; }
-#over { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 12px; background: rgba(14, 16, 24, 0.6); }
-#over[hidden], #reload[hidden] { display: none; }
-#over-score { font-size: 64px; font-weight: 900; }
-#again { font: 800 22px system-ui, sans-serif; padding: 12px 32px; border-radius: 28px; border: 0; background: #FFC94D; color: #1b2a33; }
+
+/* Buttons as in theme.dart: filled orange, outlined ink, outlined white on the scrim. */
+.primary, .outlined, .light { min-width: 220px; padding: 14px 28px; border-radius: 28px; font-weight: 800; font-size: 20px; }
+.primary { border: 0; background: var(--orange); color: #fff; box-shadow: 0 3px 0 var(--orange-dark); }
+.outlined { border: 2px solid var(--ink); background: none; color: var(--ink); font-size: 18px; font-weight: 700; }
+.light { border: 2px solid #fff; background: none; color: #fff; font-size: 18px; font-weight: 700; }
+
+.scrim { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; background: var(--scrim); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); font-weight: 900; padding: 24px; }
+.scrim h2 { font-size: 44px; margin: 0 0 16px; }
+.over-title { font-size: 28px; }
+#over-score { font-size: 76px; line-height: 1; }
+#over-record { background: var(--orange); border-radius: 12px; padding: 4px 12px; font-size: 16px; }
+.stats { display: flex; width: min(320px, 100%); margin: 4px 0 12px; }
+.stats div { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stats b { font-size: 24px; }
+.stats span { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
+
+.screen { position: fixed; inset: 0; color: var(--ink); }
+#menu { background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
+#menu-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.menu-col { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding-top: max(14vh, 60px); box-sizing: border-box; }
+#menu h1 { font-size: clamp(56px, 16vw, 88px); font-weight: 900; letter-spacing: -1px; margin: 0; }
+.tagline { margin: 0 0 8vh; font-size: 18px; opacity: 0.7; font-weight: 600; }
+.page { background: var(--cream); }
+.page header { display: flex; align-items: center; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px 8px; }
+.page h2 { margin: 0; font-size: 22px; }
+.switch { display: flex; align-items: center; gap: 16px; padding: 12px 20px; cursor: pointer; }
+.switch span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.switch b { font-size: 17px; font-weight: 600; }
+.switch small { font-size: 14px; opacity: 0.7; }
+.switch input { display: none; }
+.switch i { width: 52px; height: 32px; border-radius: 16px; background: #d9cfbf; position: relative; flex: none; transition: background 0.15s; }
+.switch i::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 12px;
+  background: #fff; transition: left 0.15s; }
+.switch input:checked + i { background: var(--orange); }
+.switch input:checked + i::after { left: 24px; }
 #fps { bottom: 80px; left: 8px; font-size: 14px; }
