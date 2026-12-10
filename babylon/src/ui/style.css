@@ -81,3 +81,13 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 #board-list .who small { font-size: 14px; opacity: 0.7; }
 #board-list .pts { font-size: 22px; font-weight: 900; }
 #board-empty { text-align: center; margin-top: 30vh; }
+#skins-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; padding: 4px 16px 16px; }
+.skin { border: 3px solid transparent; border-radius: 12px; padding: 0; background: none; color: var(--ink); text-align: center; }
+.skin.on { border-color: var(--orange); }
+.skin .pic { position: relative; aspect-ratio: 0.6; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-bottom)) center / cover; }
+.skin .pic img, .skin .pic canvas { position: absolute; left: 19%; top: 22%; width: 62%; aspect-ratio: 1; }
+.skin .pic .bg { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.skin b { display: block; font-size: 14px; font-weight: 700; margin: 6px 0 2px; }
+.skin small { display: block; font-size: 12px; opacity: 0.6; margin-bottom: 4px; }
+#skins-more { margin: 0 20px 32px; font-size: 14px; opacity: 0.7; text-align: center; }

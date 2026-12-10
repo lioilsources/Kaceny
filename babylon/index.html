@@ -44,6 +44,7 @@
       <h1>Kačeny</h1>
       <p class="tagline">90 vteřin. 8 nábojů. Hodně kačen.</p>
       <button id="play" class="primary">HRÁT</button>
+      <button id="open-skins" class="outlined">Skiny</button>
       <button id="open-board" class="outlined">Žebříček</button>
       <button id="open-settings" class="outlined">Nastavení</button>
     </div>
@@ -54,6 +55,11 @@
     <label class="switch" id="haptics-row"><span><b>Vibrace</b></span><input id="haptics" type="checkbox"><i></i></label>
     <label class="switch"><span><b>Automatické přebíjení</b><small>Jinak přebiješ přejetím prstu dolů nebo ťuknutím na náboje.</small></span>
       <input id="auto-reload" type="checkbox"><i></i></label>
+  </div>
+  <div id="skins" class="screen page" hidden>
+    <header><button id="skins-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2 id="skins-title">Skiny</h2></header>
+    <div id="skins-grid"></div>
+    <p id="skins-more"></p>
   </div>
   <div id="board" class="screen page" hidden>
     <header><button id="board-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Žebříček</h2></header>
