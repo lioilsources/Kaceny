@@ -3,7 +3,7 @@
 Webový klient Kačen v TypeScriptu nad Babylon.js. Zdroj pravdy je Flutter appka v kořeni repa
 (pravidla v `lib/config/` a `lib/game/logic/`). Plán: `DevConventions/Prompts/06-PLAN-babylon-web.md`,
 kostra ze šablony `DevConventions/templates/babylon`, vzor: `ChrestysSkatepark/babylon` (RattleRamp).
-Stav: **F3 (zvuk, žebříček, scenérie, skiny zdarma)**. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
+Stav: **F4 (vydání) hotovo**: celá hra bez nákupů a online žebříčků, PWA manifest a ikony, `docs/babylon.md`. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
 
 ## Úrovně parity
 
@@ -127,6 +127,8 @@ Jedna řádka na funkci = jedno video (plán 06, kap. 5a). Id funkce = `?demo=<i
 | `assets/audio/` (11 WAV) | 0,4 MB | F3a, po prvním snímku |
 | vektorová kachna a scéna | kód | F0, výchozí |
 
+PWA ikony (`public/icons/`, 64 kB) jsou zmenšené z `assets/icon/icon.png` a jsou v gitu.
+
 `npm run assets` kopíruje před buildem, v gitu je jen Flutter kopie: zvuky a balíček zdarma (41 souborů).
 
 ## Měření F0 (lokálně, 23. 11. 2026)
@@ -142,6 +144,17 @@ Flutter web = `flutter build web --release` v zahozené kopii (repo nemá platfo
 | 1. snímek, pomalá síť + CPU ×4 | 11,5 s | 1,2 s |
 
 Měření na telefonu zbývá.
+
+## Měření F4 (lokálně, 10. 12. 2026)
+
+Celá hra (menu, obrazovky, zvuky, skiny), stejná metoda, mediány ze 3 běhů, Chromium headless na Metalu.
+Zvuky se stahují až po prvním snímku, skiny až po otevření Skinů, takže do 1. snímku nejdou.
+
+| | menu (`/play/`) | rovnou kolo (`?play`) |
+|---|---|---|
+| Přeneseno do 1. snímku | 0,31 MB | 0,31 MB |
+| 1. snímek, rychlá síť | 0,17 s | 0,17 s |
+| 1. snímek, pomalá síť + CPU ×4 | 1,27 s | 1,27 s |
 
 ## Odchylky
 

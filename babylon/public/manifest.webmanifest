@@ -1,0 +1,16 @@
+{
+  "name": "Kačeny",
+  "short_name": "Kačeny",
+  "description": "Sestřel kachny z nebe za 90 sekund. 8 nábojů, přebití tahem dolů.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#7EC8F0",
+  "theme_color": "#7EC8F0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
