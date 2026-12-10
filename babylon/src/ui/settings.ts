@@ -3,13 +3,15 @@
 const KEY = 'kaceny.settings';
 
 export interface Settings {
+  sound: boolean;
+  haptics: boolean;
   /** Reload by itself when the magazine runs dry. Off by default: the manual reload is part of the rhythm. */
   autoReload: boolean;
-  /** Best score of this browser; the local leaderboard replaces it in F3. */
-  best: number;
+  /** Last initials typed for the leaderboard, to prefill the next time. */
+  initials: string;
 }
 
-const DEFAULTS: Settings = { autoReload: false, best: 0 };
+const DEFAULTS: Settings = { sound: true, haptics: true, autoReload: false, initials: '' };
 
 export function loadSettings(): Settings {
   try {
