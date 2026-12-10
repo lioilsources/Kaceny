@@ -1,6 +1,7 @@
 // The Flame world on Babylon: an orthographic camera in logical pt (x right, y down, so meshes sit
 // at y = -pt), the backdrop as a Layer, every duck a plane with its painter frame as texture.
-// The vector duck has 3 frames × 4 sizes: 12 textures painted once and shared.
+// The vector duck has 3 frames × 4 sizes: 12 textures painted once and shared. Five clouds drift
+// behind the ducks (scenery.dart Clouds), one shared texture.
 import { Camera } from '@babylonjs/core/Cameras/camera';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
 import type { Engine } from '@babylonjs/core/Engines/engine';
@@ -17,12 +18,24 @@ import { DUCK_KINDS, type DuckKind, type GameConfig } from '../rules/game-config
 import { FLAP_FRAMES, type Duck } from '../rules/round';
 import { paintBackdrop } from '../ui/backdrop';
 import { paintDuck } from '../ui/duck-paint';
+import { paintCloud } from '../ui/reeds';
 
 /** Further away = hazier and drawn behind (duck_component.dart). */
 const HAZE: Record<DuckKind, number> = { tiny: 0.45, small: 0.28, medium: 0.12, big: 0 };
 const PRIORITY: Record<DuckKind, number> = { tiny: 10, small: 20, medium: 30, big: 40 };
 /** Texture box around the duck centre, × heightPt: wings reach 0.62, beak 0.5. */
 const BOX = 1.4;
+/** Cloud texture box at scale 1, the cloud centred in it. */
+const CLOUD_W = 128;
+const CLOUD_H = 92;
+
+interface Cloud {
+  mesh: Mesh;
+  x: number;
+  y: number;
+  scale: number;
+  speed: number;
+}
 
 interface DuckView {
   mesh: Mesh;
@@ -38,6 +51,8 @@ export class DuckScene {
   private readonly backdrop: Layer;
   private readonly backdropTex: DynamicTexture;
   private drawnFor = '';
+  private readonly clouds: Cloud[] = [];
+  private width = 0;
 
   constructor(engine: Engine, config: GameConfig) {
     this.scene = new Scene(engine);
@@ -67,6 +82,8 @@ export class DuckScene {
 
   /** Viewport in pt; the camera shows exactly [0, w] × [0, h]. */
   fit(w: number, h: number, playBottom: number): void {
+    this.width = w;
+    if (this.clouds.length === 0 && w > 0) this.makeClouds(w, h);
     this.camera.orthoLeft = 0;
     this.camera.orthoRight = w;
     this.camera.orthoTop = 0;
@@ -80,6 +97,41 @@ export class DuckScene {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     paintBackdrop(g, w, h, playBottom);
     this.backdropTex.update();
+  }
+
+  /** Clouds drift sideways and wrap around; [dt] 0 while paused. */
+  drift(dt: number): void {
+    for (const c of this.clouds) {
+      c.x += c.speed * dt;
+      if (c.x - 90 * c.scale > this.width) c.x = -90 * c.scale;
+      c.mesh.position.set(c.x, -c.y, 1);
+    }
+  }
+
+  private makeClouds(w: number, h: number): void {
+    const dpr = Math.min(2, devicePixelRatio);
+    const tex = new DynamicTexture('cloud', { width: CLOUD_W * dpr, height: CLOUD_H * dpr }, this.scene, true);
+    tex.hasAlpha = true;
+    const g = tex.getContext() as unknown as CanvasRenderingContext2D;
+    g.setTransform(dpr, 0, 0, dpr, (CLOUD_W / 2) * dpr, (CLOUD_H / 2) * dpr);
+    paintCloud(g, 1);
+    tex.update();
+    const mat = new StandardMaterial('cloud', this.scene);
+    mat.disableLighting = true;
+    mat.emissiveColor = Color3.White();
+    mat.diffuseTexture = tex;
+    mat.useAlphaFromDiffuseTexture = true;
+    mat.backFaceCulling = false;
+    // Random placement is cosmetic: Math.random, so a ?seed round stays the same.
+    for (let i = 0; i < 5; i++) {
+      const scale = 0.6 + Math.random() * 0.8;
+      const mesh = CreatePlane(`cloud-${i}`, { width: CLOUD_W * scale, height: CLOUD_H * scale }, this.scene);
+      mesh.material = mat;
+      mesh.alphaIndex = 1;
+      const c = { mesh, x: Math.random() * w, y: h * (0.05 + Math.random() * 0.5), scale, speed: 6 + Math.random() * 10 };
+      this.clouds.push(c);
+    }
+    this.drift(0);
   }
 
   sync(ducks: readonly Duck[]): void {
