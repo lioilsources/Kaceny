@@ -1,7 +1,8 @@
 // The Flame world on Babylon: an orthographic camera in logical pt (x right, y down, so meshes sit
 // at y = -pt), the backdrop as a Layer, every duck a plane with its painter frame as texture.
 // The vector duck has 3 frames × 4 sizes: 12 textures painted once and shared. Five clouds drift
-// behind the ducks (scenery.dart Clouds), one shared texture.
+// behind the ducks (scenery.dart Clouds), one shared texture. A picture skin swaps the backdrop for
+// its background (no clouds) and the ducks for its sprites (duck_component.dart _paintSprite).
 import { Camera } from '@babylonjs/core/Cameras/camera';
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
 import type { Engine } from '@babylonjs/core/Engines/engine';
@@ -18,6 +19,7 @@ import { DUCK_KINDS, type DuckKind, type GameConfig } from '../rules/game-config
 import { FLAP_FRAMES, type Duck } from '../rules/round';
 import { paintBackdrop } from '../ui/backdrop';
 import { paintDuck } from '../ui/duck-paint';
+import { css } from '../ui/palette';
 import { paintCloud } from '../ui/reeds';
 
 /** Further away = hazier and drawn behind (duck_component.dart). */
@@ -43,10 +45,22 @@ interface DuckView {
   frame: number;
 }
 
+/** A picture skin, loaded: its wing-beat frames (or one picture) and its background. */
+export interface SkinImages {
+  frames: HTMLImageElement[];
+  background: HTMLImageElement;
+}
+
+/** A single-picture skin fakes the wing beat by squashing it sideways. */
+const SPRITE_FLAP = [0.78, 1.0, 0.9];
+
 export class DuckScene {
   readonly scene: Scene;
   private readonly camera: FreeCamera;
   private readonly frames = new Map<DuckKind, DynamicTexture[]>();
+  private readonly sprites = new Map<DuckKind, DynamicTexture[]>();
+  private skin: SkinImages | null = null;
+  private lastFit: [number, number, number] = [0, 0, 0];
   private readonly views = new Map<number, DuckView>();
   private readonly backdrop: Layer;
   private readonly backdropTex: DynamicTexture;
@@ -54,7 +68,7 @@ export class DuckScene {
   private readonly clouds: Cloud[] = [];
   private width = 0;
 
-  constructor(engine: Engine, config: GameConfig) {
+  constructor(engine: Engine, private readonly config: GameConfig) {
     this.scene = new Scene(engine);
     this.scene.clearColor = new Color4(0.494, 0.784, 0.941, 1);
     this.camera = new FreeCamera('cam', new Vector3(0, 0, -100), this.scene);
@@ -83,20 +97,64 @@ export class DuckScene {
   /** Viewport in pt; the camera shows exactly [0, w] × [0, h]. */
   fit(w: number, h: number, playBottom: number): void {
     this.width = w;
+    this.lastFit = [w, h, playBottom];
     if (this.clouds.length === 0 && w > 0) this.makeClouds(w, h);
+    for (const c of this.clouds) c.mesh.isVisible = this.skin === null;
     this.camera.orthoLeft = 0;
     this.camera.orthoRight = w;
     this.camera.orthoTop = 0;
     this.camera.orthoBottom = -h;
-    const key = `${w}x${h}`;
+    const key = `${w}x${h}x${this.skin?.background.src ?? 'vector'}`;
     if (key === this.drawnFor) return;
     this.drawnFor = key;
     const dpr = Math.min(2, devicePixelRatio);
     this.backdropTex.scaleTo(Math.round(w * dpr), Math.round(h * dpr));
     const g = this.backdropTex.getContext() as unknown as CanvasRenderingContext2D;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintBackdrop(g, w, h, playBottom);
+    if (this.skin) paintPicture(g, this.skin.background, w, h);
+    else paintBackdrop(g, w, h, playBottom);
     this.backdropTex.update();
+  }
+
+  /** Switches between the vector look (null) and a picture skin. Clears the ducks on screen. */
+  setSkin(skin: SkinImages | null): void {
+    if (skin === this.skin) return;
+    this.skin = skin;
+    for (const v of this.views.values()) {
+      v.mesh.dispose();
+      v.mat.dispose();
+    }
+    this.views.clear();
+    for (const list of this.sprites.values()) for (const t of list) t.dispose();
+    this.sprites.clear();
+    if (skin) {
+      const dpr = Math.min(2, devicePixelRatio);
+      for (const kind of DUCK_KINDS) {
+        const h = this.config.ducks[kind].heightPt;
+        const px = Math.ceil(h * dpr);
+        // Half the vector haze: a sky-blue veil fights dark or busy skin backgrounds.
+        const haze = HAZE[kind] * 0.5;
+        this.sprites.set(kind, skin.frames.map((img, f) => {
+          const tex = new DynamicTexture(`sprite-${kind}-${f}`, { width: px, height: px }, this.scene, true);
+          tex.hasAlpha = true;
+          const g = tex.getContext() as unknown as CanvasRenderingContext2D;
+          g.clearRect(0, 0, px, px);
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(img, 0, 0, px, px);
+          if (haze > 0) {
+            g.globalCompositeOperation = 'source-atop';
+            g.fillStyle = css('skyBottom', haze);
+            g.fillRect(0, 0, px, px);
+            g.globalCompositeOperation = 'source-over';
+          }
+          tex.update();
+          return tex;
+        }));
+      }
+    }
+    this.drawnFor = '';
+    const [w, h, bottom] = this.lastFit;
+    if (w > 0) this.fit(w, h, bottom);
   }
 
   /** Clouds drift sideways and wrap around; [dt] 0 while paused. */
@@ -140,11 +198,13 @@ export class DuckScene {
       alive.add(d.id);
       let v = this.views.get(d.id);
       if (!v) v = this.create(d);
-      const frame = d.frame;
+      const sprites = this.sprites.get(d.kind);
+      const frame = sprites ? (sprites.length > 1 ? d.beat(sprites.length) : 0) : d.frame;
       if (frame !== v.frame) {
         v.frame = frame;
-        v.mat.diffuseTexture = this.frames.get(d.kind)![frame];
+        v.mat.diffuseTexture = sprites ? sprites[frame] : this.frames.get(d.kind)![frame];
       }
+      if (sprites && sprites.length === 1) v.mesh.scaling.x = d.state === 'falling' ? SPRITE_FLAP[1] : SPRITE_FLAP[d.frame];
       v.mesh.position.set(d.position.x, -d.position.y, 0);
       // Flame angle is clockwise with y down; Babylon's z rotation is counter-clockwise with y up.
       v.mesh.rotation.z = -d.angle;
@@ -160,12 +220,12 @@ export class DuckScene {
   }
 
   private create(d: Duck): DuckView {
-    const size = d.spec.heightPt * BOX;
+    const size = d.spec.heightPt * (this.skin ? 1 : BOX);
     const mesh = CreatePlane(`duck-${d.id}`, { size }, this.scene);
     const mat = new StandardMaterial(`duck-${d.id}`, this.scene);
     mat.disableLighting = true;
     mat.emissiveColor = Color3.White();
-    mat.diffuseTexture = this.frames.get(d.kind)![0];
+    mat.diffuseTexture = this.sprites.get(d.kind)?.[0] ?? this.frames.get(d.kind)![0];
     mat.useAlphaFromDiffuseTexture = true;
     mat.backFaceCulling = false;
     mesh.material = mat;
@@ -173,4 +233,13 @@ export class DuckScene {
     this.views.set(d.id, v);
     return v;
   }
+}
+
+/** PictureBackground: the skin's picture scaled to cover, anchored at the bottom (horizon above the reeds). */
+function paintPicture(g: CanvasRenderingContext2D, img: HTMLImageElement, w: number, h: number): void {
+  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * scale;
+  const dh = img.naturalHeight * scale;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, (w - dw) / 2, h - dh, dw, dh);
 }

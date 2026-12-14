@@ -1,6 +1,9 @@
 // The Flutter screens around the game as DOM: menu (menu_screen.dart), settings (settings_screen.dart),
 // local leaderboard (leaderboard_screen.dart, without the store tab), pause (pause_overlay.dart) and
-// the end-of-round card with initials (game_over_overlay.dart). Skins come in F3b.
+// the end-of-round card with initials (game_over_overlay.dart) and the free skins (skins_screen.dart
+// without the store: the paid packs stay in the app).
+import { paintDuck } from './duck-paint';
+import { FREE_SKINS, PAID_SKIN_COUNT } from './generated/skins';
 import { byId } from './hud';
 import { LocalLeaderboard } from './leaderboard';
 import { MenuArt } from './menu-art';
@@ -15,6 +18,8 @@ export interface ScreenActions {
   click(): void;
   /** A setting changed. */
   changed(): void;
+  /** Asset base URL (Vite BASE_URL). */
+  readonly base: string;
 }
 
 export interface RoundSummary {
@@ -29,6 +34,7 @@ export class Screens {
   private readonly menuEl = byId('menu');
   private readonly settingsEl = byId('settings');
   private readonly boardEl = byId('board');
+  private readonly skinsEl = byId('skins');
   private readonly pausedEl = byId('paused');
   private readonly overEl = byId('over');
   private readonly initials = byId<HTMLInputElement>('initials');
@@ -62,6 +68,8 @@ export class Screens {
     on('open-settings', () => this.page(this.settingsEl));
     on('settings-back', () => this.page(null));
     on('open-board', () => this.showBoard(null));
+    on('open-skins', () => this.showSkins());
+    on('skins-back', () => this.page(null));
     on('over-board', () => this.showBoard(this.save()));
     on('board-back', () => this.page(null));
     this.toggle('sound', 'sound');
@@ -160,9 +168,61 @@ export class Screens {
     this.page(this.boardEl);
   }
 
+  private showSkins(): void {
+    const grid = byId('skins-grid');
+    const all = [{ id: 'vector', name: 'Původní', frames: 1 }, ...FREE_SKINS];
+    byId('skins-title').textContent = `Skiny (${all.length})`;
+    byId('skins-more').textContent = `Dalších ${PAID_SKIN_COUNT} skinů je v appce Kačeny pro iPhone a Android.`;
+    if (grid.childElementCount === 0) {
+      grid.append(...all.map((skin) => {
+        const b = document.createElement('button');
+        b.className = 'skin';
+        b.dataset.id = skin.id;
+        const pic = document.createElement('div');
+        pic.className = 'pic';
+        if (skin.id === 'vector') {
+          const c = document.createElement('canvas');
+          c.width = c.height = 120;
+          const g = c.getContext('2d')!;
+          g.setTransform(1, 0, 0, 1, 60, 60);
+          paintDuck(g, 108, 1, 0);
+          pic.append(c);
+        } else {
+          const bg = document.createElement('img');
+          bg.className = 'bg';
+          bg.loading = 'lazy';
+          bg.src = `${this.actions.base}assets/skins/bg/${skin.id}.jpg`;
+          const duck = document.createElement('img');
+          duck.loading = 'lazy';
+          duck.src = `${this.actions.base}assets/skins/duck/${skin.id}.png`;
+          pic.append(bg, duck);
+        }
+        const name = document.createElement('b');
+        name.textContent = skin.name;
+        const tag = document.createElement('small');
+        tag.textContent = skin.frames > 1 ? 'zdarma · mává' : 'zdarma';
+        b.append(pic, name, tag);
+        b.onclick = () => {
+          this.actions.click();
+          this.settings.skin = skin.id;
+          saveSettings(this.settings);
+          this.markSkin();
+          this.actions.changed();
+        };
+        return b;
+      }));
+    }
+    this.markSkin();
+    this.page(this.skinsEl);
+  }
+
+  private markSkin(): void {
+    byId('skins-grid').querySelectorAll<HTMLElement>('.skin').forEach((b) => b.classList.toggle('on', b.dataset.id === this.settings.skin));
+  }
+
   /** Shows one full-screen page (settings, leaderboard) over the menu or the end card, or none. */
   private page(el: HTMLElement | null): void {
-    for (const p of [this.settingsEl, this.boardEl]) p.hidden = p !== el;
+    for (const p of [this.settingsEl, this.boardEl, this.skinsEl]) p.hidden = p !== el;
     if (el) this.art.stop();
     else if (!this.menuEl.hidden) this.art.run();
   }

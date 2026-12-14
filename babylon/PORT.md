@@ -3,7 +3,7 @@
 Webový klient Kačen v TypeScriptu nad Babylon.js. Zdroj pravdy je Flutter appka v kořeni repa
 (pravidla v `lib/config/` a `lib/game/logic/`). Plán: `DevConventions/Prompts/06-PLAN-babylon-web.md`,
 kostra ze šablony `DevConventions/templates/babylon`, vzor: `ChrestysSkatepark/babylon` (RattleRamp).
-Stav: **F3a (zvuk, žebříček, scenérie)**, skiny zdarma F3b. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
+Stav: **F3 (zvuk, žebříček, scenérie, skiny zdarma)**. Hostování: GitHub Pages repa, hra pod `/play/`, `docs/` (privacy, support) zůstává v kořeni.
 
 ## Úrovně parity
 
@@ -34,7 +34,7 @@ Stav: **F3a (zvuk, žebříček, scenérie)**, skiny zdarma F3b. Hostování: Gi
 | `lib/game/logic/reload_swipe.dart` | 53 | `reload-swipe.ts` | P0 | F0, vektory |
 | `lib/game/logic/spawner.dart` | 94 | `spawner.ts` | P0 | F1, vektory celého kola včetně rychlostí (`LcgRandom`) |
 | `lib/game/render/palette.dart` | 39 | `ui/generated/palette.ts` | P2 | F0, `npm run gen` čte zdroják (`dart:ui` v Dart VM neběží) |
-| `lib/game/skins/skin.dart`, `skin_catalog.dart` (generovaný) | 176 | `rules/skins.ts` | P0 | F3, jen balíček zdarma |
+| `lib/game/skins/skin.dart`, `skin_catalog.dart` (generovaný) | 176 | `ui/generated/skins.ts` (`npm run gen` čte zdroják) | P0 | F3b, jen balíček zdarma |
 
 ### Flame (`lib/game/` + `render/duck_painter.dart`, 1 431 ř.) → `src/rules/round.ts` + `src/game/`
 
@@ -60,7 +60,7 @@ Stav: **F3a (zvuk, žebříček, scenérie)**, skiny zdarma F3b. Hostování: Gi
 | `menu_screen.dart` | 168 | `ui/screens.ts` + `ui/menu-art.ts` (kachny a vykukující hlava); Skiny v F3b, online žebříček se vypouští |
 | `pause_overlay.dart` | 52 | `ui/screens.ts` (F2) |
 | `settings_screen.dart` | 48 | zvuk, vibrace (jen kde je `navigator.vibrate`), automatické přebíjení (F3a); obnovení nákupů a debug se vypouští |
-| `skins_screen.dart` | 440 | F3, bez nákupů |
+| `skins_screen.dart` | 440 | `ui/screens.ts`: 13 skinů (původní + 12 zdarma), bez nákupů, odkaz na appku (F3b) |
 | `leaderboard_screen.dart` | 138 | `ui/screens.ts`, jen místní seznam bez záložky Online (F3a) |
 | `theme.dart` | 51 | CSS proměnné v `ui/style.css` |
 
@@ -123,11 +123,11 @@ Jedna řádka na funkci = jedno video (plán 06, kap. 5a). Id funkce = `?demo=<i
 | Co | Velikost | Web |
 |---|---|---|
 | `assets/skins/` placené balíčky (100 skinů) | 19,9 MB | ne |
-| `assets/skins/` balíček zdarma (12 skinů, z toho 2 animované) | 2,3 MB | F3, dotahuje se až po výběru skinu |
+| `assets/skins/` balíček zdarma (12 skinů, z toho 2 animované) | 2,3 MB | F3b, dotahuje se až po otevření Skinů nebo výběru skinu |
 | `assets/audio/` (11 WAV) | 0,4 MB | F3a, po prvním snímku |
 | vektorová kachna a scéna | kód | F0, výchozí |
 
-`npm run assets` kopíruje před buildem, v gitu je jen Flutter kopie. Od F3a zvuky.
+`npm run assets` kopíruje před buildem, v gitu je jen Flutter kopie: zvuky a balíček zdarma (41 souborů).
 
 ## Měření F0 (lokálně, 23. 11. 2026)
 
@@ -166,4 +166,4 @@ Měření na telefonu zbývá.
 ## Odkazy
 
 `?debug` (FPS, hitboxy, výstřely s kompenzací zpoždění), `?seed=<n>` (opakovatelné kolo, přeskočí menu),
-`?play` (rovnou do kola).
+`?play` (rovnou do kola), `?skin=<id>` (skin zdarma bez uložení, pro videa).

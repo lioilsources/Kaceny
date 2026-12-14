@@ -9,9 +9,11 @@ export interface Settings {
   autoReload: boolean;
   /** Last initials typed for the leaderboard, to prefill the next time. */
   initials: string;
+  /** Id of the chosen skin; 'vector' is the original hand-drawn look. */
+  skin: string;
 }
 
-const DEFAULTS: Settings = { sound: true, haptics: true, autoReload: false, initials: '' };
+const DEFAULTS: Settings = { sound: true, haptics: true, autoReload: false, initials: '', skin: 'vector' };
 
 export function loadSettings(): Settings {
   try {

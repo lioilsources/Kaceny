@@ -66,6 +66,12 @@ export class Duck implements HitTarget {
     return this.state === 'falling' ? 1 : Math.floor((this.age + this.flapOffset) * this.flapRate) % FLAP_FRAMES;
   }
 
+  /** Sprite of a skin with [n] wing-beat frames: a whole beat takes as long as the vector's three frames. */
+  beat(n: number): number {
+    if (this.state === 'falling') return Math.floor(n / 2);
+    return Math.floor((((this.age + this.flapOffset) * this.flapRate * n) / FLAP_FRAMES)) % n;
+  }
+
   positionAt(time: number, out?: Vec): Vec {
     if (this.history.isEmpty) return { x: this.position.x, y: this.position.y };
     return this.history.sample(time, out);

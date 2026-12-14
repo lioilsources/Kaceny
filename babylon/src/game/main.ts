@@ -1,7 +1,7 @@
 // Entry point: one Babylon engine, the round stepped at a fixed rate, DOM HUD and an FX overlay.
 // Port of lib/ui/game_screen.dart + kaceny_game.dart; menu, settings and overlays are DOM (ui/screens.ts).
 // Deep links: ?debug shows FPS and hitboxes, ?seed=<n> repeats a round exactly, ?play (or ?seed)
-// skips the menu.
+// skips the menu, ?skin=<id> plays a free skin without saving it.
 import { Engine } from '@babylonjs/core/Engines/engine';
 
 import { defaultConfig, hitRadiusFor, inputLatencyS } from '../rules/game-config';
@@ -17,6 +17,7 @@ import { Screens } from '../ui/screens';
 import { loadSettings } from '../ui/settings';
 import { Sfx } from '../ui/sfx';
 import { DuckScene } from './scene';
+import { loadSkin } from './skin-loader';
 import '../ui/style.css';
 
 const t0 = performance.now();
@@ -48,7 +49,18 @@ if (debug) byId('fps').hidden = false;
 
 // ---- Screens: menu → round → pause / end card ------------------------------
 let inGame = false;
+let starting = 0;
+const skinParam = params.get('skin');
 const start = (): void => {
+  // The skin's pictures load first (cached after the first time), then the round starts.
+  const token = ++starting;
+  void loadSkin(skinParam ?? settings.skin, import.meta.env.BASE_URL).then((skin) => {
+    if (token !== starting) return;
+    view.setSkin(skin);
+    begin();
+  });
+};
+const begin = (): void => {
   fx.clear();
   dbg?.shots.splice(0);
   applySettings();
@@ -70,9 +82,11 @@ const screens = new Screens(settings, {
   play: start,
   resume,
   restart: start,
+  base: import.meta.env.BASE_URL,
   click: () => sfx.ui(),
   changed: applySettings,
   menu: () => {
+    starting++;
     inGame = false;
     round.pause();
     screens.showMenu();
