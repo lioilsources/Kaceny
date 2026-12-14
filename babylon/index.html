@@ -12,14 +12,41 @@
   <canvas id="fx"></canvas>
   <div id="top" class="hud">
     <span id="time" class="pill">1:30</span>
-    <span><span id="mult"></span><span id="score" class="pill">0</span></span>
+    <span class="right"><span id="mult"></span><span id="score" class="pill">0</span>
+      <button id="pause" class="icon" aria-label="Pauza"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></span>
   </div>
   <div id="belt" class="hud"><div class="shells"></div><div id="reload" hidden></div></div>
-  <div id="over" hidden>
-    <div>Konec kola</div>
+  <div id="paused" class="scrim" hidden>
+    <h2>Pauza</h2>
+    <button id="resume" class="primary">Pokračovat</button>
+    <button id="restart" class="light">Znovu od začátku</button>
+    <button class="light to-menu">Menu</button>
+  </div>
+  <div id="over" class="scrim" hidden>
+    <div class="over-title">Konec kola</div>
     <div id="over-score">0</div>
-    <div id="over-stats"></div>
-    <button id="again">Znovu</button>
+    <div id="over-record" hidden>NOVÝ REKORD!</div>
+    <div class="stats">
+      <div><b id="stat-best">0</b><span>nejlepší</span></div>
+      <div><b id="stat-acc">0 %</b><span>přesnost</span></div>
+      <div><b id="stat-streak">0</b><span>série</span></div>
+    </div>
+    <button id="again" class="primary">Znovu</button>
+    <button class="light to-menu">Menu</button>
+  </div>
+  <div id="menu" class="screen" hidden>
+    <canvas id="menu-art"></canvas>
+    <div class="menu-col">
+      <h1>Kačeny</h1>
+      <p class="tagline">90 vteřin. 8 nábojů. Hodně kačen.</p>
+      <button id="play" class="primary">HRÁT</button>
+      <button id="open-settings" class="outlined">Nastavení</button>
+    </div>
+  </div>
+  <div id="settings" class="screen page" hidden>
+    <header><button id="settings-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Nastavení</h2></header>
+    <label class="switch"><span><b>Automatické přebíjení</b><small>Jinak přebiješ přejetím prstu dolů nebo ťuknutím na náboje.</small></span>
+      <input id="auto-reload" type="checkbox"><i></i></label>
   </div>
   <div id="fps" class="hud" hidden></div>
   <script type="module" src="/src/game/main.ts"></script>

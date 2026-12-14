@@ -60,4 +60,41 @@ describe('Round', () => {
     expect(r.phase).toBe('over');
     expect(r.events.filter((e) => e.type === 'beep').length).toBe(defaultConfig.countdownSeconds);
   });
+
+  it('the edge duck peeks in after firstDelayS, a hit scores its points and it drops out', () => {
+    const r = new Round(defaultConfig, gameRandom(4), 400, 850);
+    run(r, defaultConfig.edge.firstDelayS - 0.1);
+    expect(r.edgeDuck).toBeNull();
+    run(r, 0.2 + defaultConfig.edge.slideS);
+    const e = r.edgeDuck!;
+    expect(e).not.toBeNull();
+    expect(e.hittable).toBe(true);
+    const a = r.edgeArea;
+    expect(e.position.x).toBeGreaterThanOrEqual(a.left);
+    expect(e.position.x).toBeLessThanOrEqual(a.right);
+    expect(e.position.y).toBeGreaterThanOrEqual(a.top);
+    expect(e.position.y).toBeLessThanOrEqual(a.bottom);
+    // Clear the flying ducks so the shot can only hit the edge duck.
+    r.ducks = [];
+    r.pointerDown(1, { x: e.position.x, y: e.position.y }, 1000, 0);
+    expect(r.score.score).toBe(defaultConfig.edge.points + defaultConfig.precisionBonus);
+    expect(e.hittable).toBe(false);
+    run(r, 0.6);
+    expect(r.edgeDuck).toBeNull();
+  });
+
+  it('pause freezes the round, resume continues it', () => {
+    const r = new Round(defaultConfig, gameRandom(5), 400, 850);
+    run(r, 1);
+    const before = { elapsed: r.elapsed, ducks: r.ducks.map((d) => ({ ...d.position })) };
+    r.pause();
+    run(r, 2);
+    expect(r.elapsed).toBe(before.elapsed);
+    expect(r.ducks.map((d) => ({ ...d.position }))).toEqual(before.ducks);
+    r.pointerDown(1, { x: 200, y: 300 }, 5000, 0);
+    expect(r.score.shots).toBe(0);
+    r.resume();
+    run(r, 0.5);
+    expect(r.elapsed).toBeGreaterThan(before.elapsed);
+  });
 });

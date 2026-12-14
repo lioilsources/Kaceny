@@ -20,6 +20,7 @@ export class Hud {
   private readonly belt = byId('belt');
   private readonly reload = byId('reload');
   private last = '';
+  private lastSecond = -1;
 
   constructor(bottomPt: number) {
     this.belt.style.height = `${bottomPt}px`;
@@ -31,6 +32,13 @@ export class Hud {
     this.last = key;
     this.time.textContent = `${Math.floor(s.timeLeft / 60)}:${String(s.timeLeft % 60).padStart(2, '0')}`;
     this.time.classList.toggle('hurry', s.countdown);
+    if (s.countdown && s.timeLeft !== this.lastSecond) {
+      // A pulse per second in the countdown: restart the CSS animation.
+      this.time.style.animation = 'none';
+      void this.time.offsetWidth;
+      this.time.style.animation = '';
+    }
+    this.lastSecond = s.timeLeft;
     this.score.textContent = String(s.score);
     this.mult.textContent = s.multiplier > 1 ? `×${s.multiplier}` : '';
     const shells = this.belt.querySelector('.shells')!;
@@ -41,15 +49,4 @@ export class Hud {
     this.reload.hidden = !s.reloading;
     this.reload.style.setProperty('--p', String(s.reloadProgress));
   }
-}
-
-export function showGameOver(score: number, accuracy: number, bestStreak: number, again: () => void): void {
-  const el = byId('over');
-  byId('over-score').textContent = String(score);
-  byId('over-stats').textContent = `přesnost ${Math.round(accuracy * 100)} % · nejdelší série ${bestStreak}`;
-  el.hidden = false;
-  byId('again').onclick = () => {
-    el.hidden = true;
-    again();
-  };
 }
