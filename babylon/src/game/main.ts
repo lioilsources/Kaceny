@@ -12,8 +12,10 @@ import { paintEdgeDuck } from '../ui/duck-paint';
 import { showFps } from '../ui/fps';
 import { FxLayer } from '../ui/fx';
 import { byId, Hud } from '../ui/hud';
+import { Reeds } from '../ui/reeds';
 import { Screens } from '../ui/screens';
 import { loadSettings } from '../ui/settings';
+import { Sfx } from '../ui/sfx';
 import { DuckScene } from './scene';
 import '../ui/style.css';
 
@@ -32,6 +34,16 @@ const hud = new Hud(config.bottomSafeZonePt);
 const round = new Round(config, gameRandom(seed === null ? undefined : Number(seed)), canvas.clientWidth, canvas.clientHeight);
 const settings = loadSettings();
 const dbg = debug ? new DebugLayer() : null;
+const sfx = new Sfx(import.meta.env.BASE_URL);
+const reeds = new Reeds(0x5eed);
+const applySettings = (): void => {
+  sfx.enabled = settings.sound;
+  sfx.haptics = settings.haptics;
+  round.autoReload = settings.autoReload;
+};
+applySettings();
+// Audio starts only inside a user gesture: the first tap anywhere unlocks it.
+addEventListener('pointerdown', () => sfx.unlock(), { capture: true });
 if (debug) byId('fps').hidden = false;
 
 // ---- Screens: menu → round → pause / end card ------------------------------
@@ -39,7 +51,7 @@ let inGame = false;
 const start = (): void => {
   fx.clear();
   dbg?.shots.splice(0);
-  round.autoReload = settings.autoReload;
+  applySettings();
   round.restart();
   screens.showGame();
   inGame = true;
@@ -58,6 +70,8 @@ const screens = new Screens(settings, {
   play: start,
   resume,
   restart: start,
+  click: () => sfx.ui(),
+  changed: applySettings,
   menu: () => {
     inGame = false;
     round.pause();
@@ -112,8 +126,17 @@ const fpsEl = byId('fps');
 function drainEvents(): void {
   for (const ev of round.events) {
     if (ev.type === 'shot') {
+      sfx.shot();
       fx.ring(ev.at.x, ev.at.y, ev.hit);
-      if (ev.hit) fx.popup(ev.target.position.x, ev.target.position.y - ev.target.spriteRadius - 8, ev.gained, ev.precise, ev.multiplier);
+      if (ev.hit) {
+        const t = ev.target;
+        if (t.isBig) sfx.hitEdge();
+        else sfx.hit();
+        fx.feathers(t.position.x, t.position.y, t.spriteRadius / 20, t.isBig ? 12 : 7);
+        fx.popup(t.position.x, t.position.y - t.spriteRadius - 8, ev.gained, ev.precise, ev.multiplier);
+      } else {
+        sfx.miss();
+      }
       if (dbg) {
         const then = ev.time - inputLatencyS(config);
         dbg.add({
@@ -127,7 +150,14 @@ function drainEvents(): void {
           }),
         });
       }
+    } else if (ev.type === 'dry') {
+      sfx.empty();
+    } else if (ev.type === 'reload') {
+      sfx.reload();
+    } else if (ev.type === 'beep') {
+      sfx.countdown();
     } else if (ev.type === 'over') {
+      sfx.roundEnd();
       const r = round.result;
       screens.showOver({ score: r.score, accuracy: r.shots === 0 ? 0 : r.hits / r.shots, bestStreak: r.bestStreak });
     }
@@ -167,8 +197,16 @@ engine.runRenderLoop(() => {
   }
   drainEvents();
   view.sync(round.ducks);
-  if (round.phase === 'playing') fx.update(dt);
-  fx.draw(drawEdgeDuck, drawDebug);
+  const live = round.phase === 'playing';
+  if (live) {
+    fx.update(dt);
+    reeds.update(dt);
+  }
+  view.drift(live ? dt : 0);
+  fx.draw((g) => {
+    drawEdgeDuck(g);
+    reeds.draw(g, round.width, round.height, round.playBottom);
+  }, drawDebug);
   const m = round.magazine;
   hud.update({
     timeLeft: round.timeLeft,
@@ -183,6 +221,7 @@ engine.runRenderLoop(() => {
   view.scene.render();
   if (first && view.scene.isReady()) {
     first = false;
+    void sfx.preload();
     console.info(`first frame ${((performance.now() - t0) / 1000).toFixed(2)} s`);
     (window as { __firstFrameMs?: number }).__firstFrameMs = performance.now(); // read by the F0 measurement
   }

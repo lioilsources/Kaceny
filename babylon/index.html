@@ -31,8 +31,12 @@
       <div><b id="stat-acc">0 %</b><span>přesnost</span></div>
       <div><b id="stat-streak">0</b><span>série</span></div>
     </div>
+    <div id="initials-box" hidden>
+      <div class="initials-label">Do žebříčku! Tvoje iniciály:</div>
+      <input id="initials" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC">
+    </div>
     <button id="again" class="primary">Znovu</button>
-    <button class="light to-menu">Menu</button>
+    <div class="row"><button id="over-board" class="light small">Žebříček</button><button class="light small to-menu">Menu</button></div>
   </div>
   <div id="menu" class="screen" hidden>
     <canvas id="menu-art"></canvas>
@@ -40,13 +44,21 @@
       <h1>Kačeny</h1>
       <p class="tagline">90 vteřin. 8 nábojů. Hodně kačen.</p>
       <button id="play" class="primary">HRÁT</button>
+      <button id="open-board" class="outlined">Žebříček</button>
       <button id="open-settings" class="outlined">Nastavení</button>
     </div>
   </div>
   <div id="settings" class="screen page" hidden>
     <header><button id="settings-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Nastavení</h2></header>
+    <label class="switch"><span><b>Zvuk</b></span><input id="sound" type="checkbox"><i></i></label>
+    <label class="switch" id="haptics-row"><span><b>Vibrace</b></span><input id="haptics" type="checkbox"><i></i></label>
     <label class="switch"><span><b>Automatické přebíjení</b><small>Jinak přebiješ přejetím prstu dolů nebo ťuknutím na náboje.</small></span>
       <input id="auto-reload" type="checkbox"><i></i></label>
+  </div>
+  <div id="board" class="screen page" hidden>
+    <header><button id="board-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Žebříček</h2></header>
+    <ol id="board-list"></ol>
+    <p id="board-empty" hidden>Zatím žádné skóre. Jdi střílet!</p>
   </div>
   <div id="fps" class="hud" hidden></div>
   <script type="module" src="/src/game/main.ts"></script>

@@ -20,7 +20,7 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
   color: #fff; display: inline-flex; }
 .icon svg { width: 100%; height: 100%; fill: currentColor; }
 .icon.dark { background: none; color: var(--ink); }
-#belt { bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.18); }
+#belt { bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; }
 .shells { display: flex; gap: 6px; }
 .shells i { width: 12px; height: 30px; border-radius: 4px 4px 2px 2px; background: linear-gradient(#C8372D 60%, #D9A441 60%); }
 .shells i.spent { opacity: 0.2; }
@@ -65,3 +65,19 @@ button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparen
 .switch input:checked + i { background: var(--orange); }
 .switch input:checked + i::after { left: 24px; }
 #fps { bottom: 80px; left: 8px; font-size: 14px; }
+.row { display: flex; gap: 12px; }
+.light.small { min-width: 130px; padding: 12px 18px; }
+.initials-label { font-size: 16px; text-align: center; margin: 8px 0; }
+#initials { display: block; margin: 0 auto 8px; width: 160px; box-sizing: border-box; padding: 10px; border: 0; border-radius: 14px;
+  background: var(--cream); color: var(--ink); font: 900 28px system-ui, sans-serif; letter-spacing: 6px; text-align: center;
+  text-transform: uppercase; user-select: text; -webkit-user-select: text; }
+.page { overflow-y: auto; touch-action: pan-y; }
+#board-list { list-style: none; margin: 0; padding: 0 0 24px; }
+#board-list li { display: flex; align-items: center; gap: 14px; padding: 10px 20px; border-bottom: 1px solid rgba(43, 33, 24, 0.12); }
+#board-list li.mine { background: rgba(242, 140, 40, 0.18); }
+#board-list .rank { width: 36px; text-align: right; font-size: 18px; font-weight: 800; }
+#board-list .who { flex: 1; display: flex; flex-direction: column; }
+#board-list .who b { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+#board-list .who small { font-size: 14px; opacity: 0.7; }
+#board-list .pts { font-size: 22px; font-weight: 900; }
+#board-empty { text-align: center; margin-top: 30vh; }
