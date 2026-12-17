@@ -9,7 +9,7 @@ import 'skin_store.dart';
 
 /// The app version this build reports; `test/telemetry_test.dart` keeps it
 /// equal to `version:` in `pubspec.yaml`.
-const kAppVersion = '1.0.0';
+const kAppVersion = '1.0.3';
 
 /// Id of the app in StoreMetrics `apps.yaml`.
 const kTelemetryApp = 'kaceny';
