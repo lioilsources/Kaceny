@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#7EC8F0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="description" content="Kačeny — sestřel kachny z nebe za 90 sekund. Hraj v prohlížeči.">
   <title>Kačeny</title>
 </head>
@@ -12,14 +17,59 @@
   <canvas id="fx"></canvas>
   <div id="top" class="hud">
     <span id="time" class="pill">1:30</span>
-    <span><span id="mult"></span><span id="score" class="pill">0</span></span>
+    <span class="right"><span id="mult"></span><span id="score" class="pill">0</span>
+      <button id="pause" class="icon" aria-label="Pauza"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></span>
   </div>
   <div id="belt" class="hud"><div class="shells"></div><div id="reload" hidden></div></div>
-  <div id="over" hidden>
-    <div>Konec kola</div>
+  <div id="paused" class="scrim" hidden>
+    <h2>Pauza</h2>
+    <button id="resume" class="primary">Pokračovat</button>
+    <button id="restart" class="light">Znovu od začátku</button>
+    <button class="light to-menu">Menu</button>
+  </div>
+  <div id="over" class="scrim" hidden>
+    <div class="over-title">Konec kola</div>
     <div id="over-score">0</div>
-    <div id="over-stats"></div>
-    <button id="again">Znovu</button>
+    <div id="over-record" hidden>NOVÝ REKORD!</div>
+    <div class="stats">
+      <div><b id="stat-best">0</b><span>nejlepší</span></div>
+      <div><b id="stat-acc">0 %</b><span>přesnost</span></div>
+      <div><b id="stat-streak">0</b><span>série</span></div>
+    </div>
+    <div id="initials-box" hidden>
+      <div class="initials-label">Do žebříčku! Tvoje iniciály:</div>
+      <input id="initials" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC">
+    </div>
+    <button id="again" class="primary">Znovu</button>
+    <div class="row"><button id="over-board" class="light small">Žebříček</button><button class="light small to-menu">Menu</button></div>
+  </div>
+  <div id="menu" class="screen" hidden>
+    <canvas id="menu-art"></canvas>
+    <div class="menu-col">
+      <h1>Kačeny</h1>
+      <p class="tagline">90 vteřin. 8 nábojů. Hodně kačen.</p>
+      <button id="play" class="primary">HRÁT</button>
+      <button id="open-skins" class="outlined">Skiny</button>
+      <button id="open-board" class="outlined">Žebříček</button>
+      <button id="open-settings" class="outlined">Nastavení</button>
+    </div>
+  </div>
+  <div id="settings" class="screen page" hidden>
+    <header><button id="settings-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Nastavení</h2></header>
+    <label class="switch"><span><b>Zvuk</b></span><input id="sound" type="checkbox"><i></i></label>
+    <label class="switch" id="haptics-row"><span><b>Vibrace</b></span><input id="haptics" type="checkbox"><i></i></label>
+    <label class="switch"><span><b>Automatické přebíjení</b><small>Jinak přebiješ přejetím prstu dolů nebo ťuknutím na náboje.</small></span>
+      <input id="auto-reload" type="checkbox"><i></i></label>
+  </div>
+  <div id="skins" class="screen page" hidden>
+    <header><button id="skins-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2 id="skins-title">Skiny</h2></header>
+    <div id="skins-grid"></div>
+    <p id="skins-more"></p>
+  </div>
+  <div id="board" class="screen page" hidden>
+    <header><button id="board-back" class="icon dark" aria-label="Zpět"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button><h2>Žebříček</h2></header>
+    <ol id="board-list"></ol>
+    <p id="board-empty" hidden>Zatím žádné skóre. Jdi střílet!</p>
   </div>
   <div id="fps" class="hud" hidden></div>
   <script type="module" src="/src/game/main.ts"></script>
