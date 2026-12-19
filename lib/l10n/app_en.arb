@@ -68,5 +68,9 @@
   "skinsAllTitle": "All packs",
   "@skinsAllTitle": {"description": "Card above the packs that sells every paid pack in one purchase."},
   "skinsAllBody": "{skins} skins from all {packs} packs at once, for about half the price. Yours forever, on all your devices.",
-  "@skinsAllBody": {"placeholders": {"skins": {"type": "int"}, "packs": {"type": "int"}}}
+  "@skinsAllBody": {"placeholders": {"skins": {"type": "int"}, "packs": {"type": "int"}}},
+  "rateApp": "Rate the app",
+  "@rateApp": {
+    "description": "Settings row that opens the app page in the App Store or Google Play to rate it"
+  }
 }

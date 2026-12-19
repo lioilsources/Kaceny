@@ -1,5 +1,6 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../app_services.dart';
@@ -48,6 +49,7 @@ class _GameScreenState extends State<GameScreen> {
       onRoundFinished: (result) {
         services.online.submit(result.score);
         telemetry.runEnded(game, RunEnd.death);
+        Ol1nLiveOps.coreAction('round_finished');
       },
       onRoundStarted: () => telemetry.runStarted(game, _from),
       onReload: telemetry.reloaded,
