@@ -1,9 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../app_services.dart';
 import '../l10n/l10n.dart';
+import '../services/review_moments.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key, required this.services});
@@ -59,6 +61,13 @@ class SettingsScreen extends StatelessWidget {
                   Telemetry.feature('restore');
                   services.store.restore();
                 },
+              ),
+            // Opens the store page, never the native review dialog.
+            if (canOpenStorePage)
+              ListTile(
+                leading: const Icon(Icons.star_outline),
+                title: Text(l10n.rateApp),
+                onTap: Ol1nLiveOps.review.openStorePage,
               ),
             // Anonymous statistics: shown only in a build that can send.
             // Off wipes the queue at once.

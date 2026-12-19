@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../app_services.dart';
@@ -8,6 +9,7 @@ import '../game/render/duck_painter.dart';
 import '../game/render/palette.dart';
 import '../game/skins/skin.dart';
 import '../l10n/l10n.dart';
+import '../services/review_moments.dart';
 import '../services/skin_store.dart';
 import 'theme.dart';
 
@@ -71,6 +73,7 @@ class _SkinsScreenState extends State<SkinsScreen> {
     final l10n = context.l10n;
     if (result == PurchaseOutcome.failed) {
       Telemetry.errorShown('purchase_failed');
+      reviewNegative('purchase_failed');
     }
     final message = switch (result) {
       PurchaseOutcome.bought => l10n.skinsThanks,
@@ -94,6 +97,7 @@ class _SkinsScreenState extends State<SkinsScreen> {
     _wanted = skin;
     if (!await services.store.buy(packId, from: from) && mounted) {
       Telemetry.errorShown('store_unavailable');
+      reviewNegative('store_unavailable');
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.skinsStoreUnavailable)));
@@ -108,11 +112,12 @@ class _SkinsScreenState extends State<SkinsScreen> {
     services.settings.skin = skin.id;
   }
 
-  void _offer(Skin skin, List<Skin> pack) {
+  Future<void> _offer(Skin skin, List<Skin> pack) async {
     services.sfx.ui();
     Telemetry.lockedTap(skin.packId);
     final locale = Localizations.localeOf(context);
-    showModalBottomSheet<void>(
+    Ol1nLiveOps.paywallView();
+    final buying = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
@@ -142,7 +147,7 @@ class _SkinsScreenState extends State<SkinsScreen> {
                 store: services.store,
                 packId: skin.packId,
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  Navigator.of(context).pop(true);
                   _buy(skin.packId, skin: skin, from: 'skin');
                 },
               ),
@@ -151,6 +156,9 @@ class _SkinsScreenState extends State<SkinsScreen> {
         ),
       ),
     );
+    if (buying != true) {
+      Ol1nLiveOps.paywallClosed();
+    }
   }
 
   @override

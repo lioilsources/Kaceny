@@ -50,5 +50,6 @@
   "skinsRestoreDone": "Zakupy przywrócone.",
   "skinsThanks": "Dzięki! Pakiet jest twój.",
   "skinsAllTitle": "Wszystkie pakiety",
-  "skinsAllBody": "{skins} skórek ze wszystkich {packs} pakietów naraz, za mniej więcej połowę ceny. Na zawsze twoje, na wszystkich urządzeniach."
+  "skinsAllBody": "{skins} skórek ze wszystkich {packs} pakietów naraz, za mniej więcej połowę ceny. Na zawsze twoje, na wszystkich urządzeniach.",
+  "rateApp": "Oceń aplikację"
 }

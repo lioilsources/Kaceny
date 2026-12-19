@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +12,7 @@ import 'l10n/app_localizations.dart';
 import 'services/haptics.dart';
 import 'services/leaderboard/games_services_leaderboard.dart';
 import 'services/leaderboard/local_leaderboard.dart';
+import 'services/review_moments.dart';
 import 'services/settings.dart';
 import 'services/sfx.dart';
 import 'services/skin_store.dart';
@@ -37,6 +39,8 @@ Future<void> main() async {
   // Anonymous statistics (docs/telemetry.md). Not awaited: the game never
   // waits on it, and a build without TELEMETRY_KEY does nothing at all.
   final prefs = await SharedPreferences.getInstance();
+  // Read before the review prompt below writes its own keys.
+  final hadData = prefs.getKeys().any((k) => !k.startsWith('telemetry_') && !k.startsWith('liveops_'));
   Telemetry.init(
     app: kTelemetryApp,
     appVersion: kAppVersion,
@@ -46,10 +50,20 @@ Future<void> main() async {
     tester: kTesterBuild,
     // Settings, the local leaderboard or bought packs saved before this
     // build: played before measuring began.
-    hadDataBefore: () => prefs.getKeys().any((k) => !k.startsWith('telemetry_')),
+    hadDataBefore: () => hadData,
     pauseProps: () => {'runs': services.telemetry.runs},
     launchedAt: launchedAt,
   ).ignore();
+  // Review prompt rules (ol1n_liveops), state in the same preferences.
+  await Ol1nLiveOps.init(
+    LiveOpsConfig(
+      app: kTelemetryApp,
+      appVersion: kAppVersion,
+      appStoreId: kAppStoreId,
+      store: PrefsTelemetryStore(prefs),
+      meter: Telemetry.track,
+    ),
+  );
   // None of these may hold up the first frame.
   services.sfx.load().ignore();
   services.online.signIn().ignore();

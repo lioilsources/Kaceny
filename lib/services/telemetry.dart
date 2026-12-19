@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -95,11 +96,17 @@ final kacenyDictionary = TelemetryDictionary(
         'pack': EnumProp({...SkinStore.paidPacks, SkinStore.allPacks}),
       },
     ),
+    // Sent by ol1n_liveops through `Telemetry.track`.
+    ...TelemetryDictionary.liveOps(
+      coreActions: {'round_finished'},
+      moments: {'new_record'},
+    ),
   },
 );
 
 /// [TelemetryStore] over the SharedPreferences the app already keeps.
-class PrefsTelemetryStore implements TelemetryStore {
+/// Also the [LiveOpsStore] of the review prompt (same shape).
+class PrefsTelemetryStore implements TelemetryStore, LiveOpsStore {
   PrefsTelemetryStore(this._prefs);
 
   final SharedPreferences _prefs;
