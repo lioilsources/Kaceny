@@ -12,6 +12,7 @@ import 'l10n/app_localizations.dart';
 import 'services/haptics.dart';
 import 'services/leaderboard/games_services_leaderboard.dart';
 import 'services/leaderboard/local_leaderboard.dart';
+import 'services/pass_access.dart';
 import 'services/review_moments.dart';
 import 'services/settings.dart';
 import 'services/sfx.dart';
@@ -68,6 +69,8 @@ Future<void> main() async {
   services.sfx.load().ignore();
   services.online.signIn().ignore();
   services.store.init().ignore();
+  PassAccess.attach(services.store);
+  PassAccess.init().ignore();
   runApp(KacenyApp(services: services, start: kDebugMode ? await _shotsScreen() : null));
 }
 

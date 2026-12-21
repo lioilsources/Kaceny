@@ -100,6 +100,24 @@ Google's services under the player's Google account.
 
 **Advertising ID: No** (unchanged).
 
+## From the first build with Ol1n Pass
+
+A build with `RC_IOS_KEY` / `RC_ANDROID_KEY` talks to RevenueCat (a service
+provider checking purchases) under a random Pass ID kept in the device
+keychain (iOS) or shared with other Ol1n apps on the device. Add, keep the
+rest:
+
+- **App Store → App Privacy:** Identifiers → **User ID** and Purchases →
+  **Purchase History**, both **linked to the user**, not tracking, purpose
+  **App Functionality**. The anonymous *Purchase History / Analytics* row
+  above becomes this linked row with both purposes ticked.
+- **Google Play → Data safety:** Personal info → **User IDs** and Financial
+  info → **Purchase history**, collected, not shared (processor), required,
+  purpose **App functionality** (purchase history keeps Analytics too).
+  Deletion requests: **Yes**, by email to `business@olin.now`.
+
+The Firebase tester APK has no Pass key, so it sends none of this.
+
 ## Target audience (check before filling in)
 
 `Prompts/01-MONETIZATION.md` names children as part of the audience. If the
