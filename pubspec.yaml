@@ -34,6 +34,13 @@ dependencies:
     sdk: flutter
   intl: any
   in_app_purchase: ^3.2.3
+  # Ol1n Pass: one purchase that unlocks every Ol1n app. On when the build
+  # has the RevenueCat keys, see lib/services/pass_access.dart.
+  ol1n_pass:
+    git:
+      url: https://github.com/lioilsources/Pass.git
+      ref: e50d21dd253cafd61998246baf609991531e6b17
+      path: ol1n_pass
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

@@ -9,6 +9,7 @@ import '../game/render/duck_painter.dart';
 import '../game/render/palette.dart';
 import '../game/skins/skin.dart';
 import '../l10n/l10n.dart';
+import '../services/pass_access.dart';
 import '../services/review_moments.dart';
 import '../services/skin_store.dart';
 import 'theme.dart';
@@ -175,6 +176,7 @@ class _SkinsScreenState extends State<SkinsScreen> {
       appBar: AppBar(
         title: Text(l10n.skinsTitle(Skin.all.length)),
         actions: [
+          PassButton(store: store),
           if (store.supported)
             IconButton(
               tooltip: l10n.skinsRestore,

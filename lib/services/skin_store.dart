@@ -61,7 +61,28 @@ class SkinStore extends ChangeNotifier {
   /// Finished purchases and restores, as (packId, outcome).
   Stream<(String, PurchaseOutcome)> get outcomes => _outcomes.stream;
 
-  bool ownsPack(String packId) => !supported || _owned.contains(packId) || _owned.contains(allPacks);
+  bool ownsPack(String packId) => !supported || hasPass || _owned.contains(packId) || _owned.contains(allPacks);
+
+  ValueListenable<bool>? _pass;
+  Future<void> Function()? _restorePass;
+
+  /// The player owns Ol1n Pass, which unlocks every pack while it lasts.
+  /// Never cached here: the Pass package keeps its own cache, and a refunded
+  /// Pass takes the packs back.
+  bool get hasPass => _pass?.value ?? false;
+
+  /// Makes Ol1n Pass a second way to own every pack, and [restore] part of
+  /// Restore Purchases.
+  void attachPass(ValueListenable<bool> hasPass, {Future<void> Function()? restore}) {
+    _pass?.removeListener(notifyListeners);
+    _pass = hasPass..addListener(notifyListeners);
+    _restorePass = restore;
+    notifyListeners();
+  }
+
+  /// Ol1n Pass products belong to RevenueCat, which finishes their
+  /// transactions; the game neither grants nor completes them.
+  static bool isPassProduct(String id) => id.startsWith('com.ol1n.pass.') || id.startsWith('pass_');
 
   /// Nothing left to sell: the bundle or every pack on its own.
   bool get ownsEverything => ownsPack(allPacks) || paidPacks.every(ownsPack);
@@ -146,6 +167,11 @@ class SkinStore extends ChangeNotifier {
       return;
     }
     try {
+      await _restorePass?.call();
+    } catch (error) {
+      debugPrint('Kačeny: Pass restore failed: $error');
+    }
+    try {
       await InAppPurchase.instance.restorePurchases();
     } catch (error) {
       debugPrint('Kačeny: restore failed: $error');
@@ -155,6 +181,9 @@ class SkinStore extends ChangeNotifier {
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     var changed = false;
     for (final purchase in purchases) {
+      if (isPassProduct(purchase.productID)) {
+        continue;
+      }
       final pack = _packFor(purchase.productID);
       switch (purchase.status) {
         case PurchaseStatus.purchased:
@@ -206,6 +235,7 @@ class SkinStore extends ChangeNotifier {
 
   @override
   void dispose() {
+    _pass?.removeListener(notifyListeners);
     _sub?.cancel();
     _outcomes.close();
     super.dispose();
