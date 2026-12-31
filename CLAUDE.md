@@ -14,6 +14,7 @@ flutter test --update-goldens        # po zamýšlené změně HUD
 dart run tool/gen_sfx.dart           # placeholder zvuky
 ```
 Gate před pushem: `flutter analyze` + `flutter test` (CI v `.github/workflows/ci.yml`).
+Web (`babylon/`): `cd babylon && npm ci && npm run gate` (lint + testy + build, totéž v CI).
 
 ## Mapa
 - `lib/config/game_config.dart`: všechna laditelná čísla
@@ -21,7 +22,8 @@ Gate před pushem: `flutter analyze` + `flutter test` (CI v `.github/workflows/c
 - `lib/game/`: Flame hra a komponenty
 - `lib/ui/`: obrazovky, HUD, overlaye
 - `lib/services/`: nastavení, SFX, haptika, žebříčky
-- `tool/`: SFX generátor, skripty pro App Store / Play metadata, screenshoty
+- `babylon/`: webový port (TypeScript + Babylon.js 9) na GitHub Pages pod `/play/`; paritní úrovně v `babylon/PORT.md`, přehled `docs/babylon.md`
+- `tool/`: SFX generátor, `tool/skins/` pipeline skinů (generování a animace), skripty pro App Store / Play metadata, screenshoty
 - `store/`: texty a obrázky do obchodů; `docs/`: privacy a support (GitHub Pages)
 - `Prompts/`: plán a monetizace
 
@@ -30,4 +32,4 @@ Gate před pushem: `flutter analyze` + `flutter test` (CI v `.github/workflows/c
 - Výstřel se odpaluje na pointer-down (`Listener` kolem `GameWidget`).
 
 ## Kam dál
-README (ladění na telefonu, otevřené body), `Prompts/00-KACENY_PLAN.md`
+README (ladění na telefonu, otevřené body), `docs/babylon.md`, `Prompts/` (plán, monetizace, animace skinů)
