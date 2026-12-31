@@ -2,17 +2,17 @@
 // The free pack only; 100 paid skins stay in the app.
 export const FREE_SKINS = [
   { id: 'classic', name: 'Klasika', frames: 10 },
-  { id: 'flat_vector', name: 'Flat vektor', frames: 1 },
-  { id: 'watercolor', name: 'Akvarel', frames: 1 },
+  { id: 'flat_vector', name: 'Flat vektor', frames: 8 },
+  { id: 'watercolor', name: 'Akvarel', frames: 8 },
   { id: 'pixel16', name: 'Pixel 16-bit', frames: 7 },
-  { id: 'storybook', name: 'Pohádková kniha', frames: 1 },
-  { id: 'crayon', name: 'Pastelky', frames: 1 },
-  { id: 'lowpoly', name: 'Low-poly', frames: 1 },
-  { id: 'clay', name: 'Plastelína', frames: 1 },
-  { id: 'papercut', name: 'Vystřihovánka', frames: 1 },
-  { id: 'comic', name: 'Komiks', frames: 1 },
-  { id: 'anime', name: 'Anime', frames: 1 },
-  { id: 'linocut', name: 'Linoryt', frames: 1 },
+  { id: 'storybook', name: 'Pohádková kniha', frames: 8 },
+  { id: 'crayon', name: 'Pastelky', frames: 8 },
+  { id: 'lowpoly', name: 'Low-poly', frames: 8 },
+  { id: 'clay', name: 'Plastelína', frames: 8 },
+  { id: 'papercut', name: 'Vystřihovánka', frames: 8 },
+  { id: 'comic', name: 'Komiks', frames: 8 },
+  { id: 'anime', name: 'Anime', frames: 8 },
+  { id: 'linocut', name: 'Linoryt', frames: 8 },
 ] as const;
 
 export const PAID_SKIN_COUNT = 100;
