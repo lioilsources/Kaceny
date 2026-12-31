@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaceny/game/kaceny_game.dart';
 import 'package:kaceny/game/skins/skin.dart';
+import 'package:kaceny/l10n/locale_resolution.dart';
 import 'package:kaceny/services/haptics.dart';
 import 'package:kaceny/services/sfx.dart';
 import 'package:kaceny/services/telemetry.dart';
@@ -59,7 +60,7 @@ void main() {
   test('the app language resolves like MaterialApp, English otherwise', () {
     const supported = [Locale('cs'), Locale('en'), Locale('de')];
     expect(resolveAppLocale(const [Locale('de', 'AT')], supported), const Locale('de'));
-    expect(resolveAppLocale(const [Locale('ja')], supported), const Locale('en'));
+    expect(resolveAppLocale(const [Locale('eo')], supported), const Locale('en'));
   });
 
   group('game hooks', () {

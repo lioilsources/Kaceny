@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../game/kaceny_game.dart';
 import '../game/skins/skin.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/locale_resolution.dart';
 import 'skin_store.dart';
 
 /// The app version this build reports; `test/telemetry_test.dart` keeps it
@@ -119,19 +120,6 @@ class PrefsTelemetryStore implements TelemetryStore, LiveOpsStore {
 
   @override
   Future<void> remove(String key) => _prefs.remove(key);
-}
-
-/// The language MaterialApp picks: the first device language the game
-/// speaks, English otherwise.
-Locale resolveAppLocale(List<Locale>? locales, Iterable<Locale> supported) {
-  for (final locale in locales ?? const <Locale>[]) {
-    for (final s in supported) {
-      if (s.languageCode == locale.languageCode) {
-        return s;
-      }
-    }
-  }
-  return const Locale('en');
 }
 
 /// `lang` of every event: the app's language right now.
