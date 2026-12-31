@@ -69,6 +69,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsRestore => '구매 복원';
 
   @override
+  String get settingsStats => '익명 통계';
+
+  @override
+  String get settingsStatsHint =>
+      '어떤 화면과 라운드를 플레이하는지만 확인하며, 사용자를 식별하는 정보는 없어요. 게임 개선에 도움이 돼요.';
+
+  @override
   String get leaderboardThisPhone => '이 기기';
 
   @override
@@ -171,4 +178,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$packs개 팩의 스킨 $skins개를 한 번에, 약 절반 가격으로. 영원히 내 것, 모든 기기에서.';
   }
+
+  @override
+  String get rateApp => '앱 평가하기';
 }

@@ -70,6 +70,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsRestore => 'Khôi phục giao dịch mua';
 
   @override
+  String get settingsStats => 'Thống kê ẩn danh';
+
+  @override
+  String get settingsStatsHint =>
+      'Những màn hình và vòng nào được chơi, không có gì nhận dạng bạn. Giúp cải thiện trò chơi.';
+
+  @override
   String get leaderboardThisPhone => 'Điện thoại này';
 
   @override
@@ -176,4 +183,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins giao diện từ cả $packs gói cùng lúc, với khoảng nửa giá. Của bạn mãi mãi, trên mọi thiết bị.';
   }
+
+  @override
+  String get rateApp => 'Đánh giá ứng dụng';
 }

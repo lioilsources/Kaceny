@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: osuma-alueet ja laukaukset",
   "settingsDebugHint": "Vain debug-versiossa.",
   "settingsRestore": "Palauta ostot",
+  "settingsStats": "Anonyymit tilastot",
+  "settingsStatsHint": "Mitä näyttöjä ja kierroksia pelataan, ei mitään, mikä tunnistaa sinut. Auttaa parantamaan peliä.",
   "leaderboardThisPhone": "Tämä puhelin",
   "leaderboardOnline": "Verkossa",
   "leaderboardEmpty": "Ei vielä tuloksia. Mene ampumaan sorsia!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Ostot palautettu.",
   "skinsThanks": "Kiitos! Paketti on sinun.",
   "skinsAllTitle": "Kaikki paketit",
-  "skinsAllBody": "{skins} skiniä kaikista {packs} paketista kerralla, noin puoleen hintaan. Sinun ikuisesti, kaikilla laitteillasi."
+  "skinsAllBody": "{skins} skiniä kaikista {packs} paketista kerralla, noin puoleen hintaan. Sinun ikuisesti, kaikilla laitteillasi.",
+  "rateApp": "Arvioi sovellus"
 }

@@ -70,6 +70,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsRestore => 'Vásárlások visszaállítása';
 
   @override
+  String get settingsStats => 'Névtelen statisztika';
+
+  @override
+  String get settingsStatsHint =>
+      'Mely képernyőket és köröket játsszák, semmi, ami azonosítana téged. Segít a játék fejlesztésében.';
+
+  @override
   String get leaderboardThisPhone => 'Ez a telefon';
 
   @override
@@ -178,4 +185,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins kinézet mind a(z) $packs csomagból egyszerre, nagyjából fél áron. Örökre a tiéd, minden eszközödön.';
   }
+
+  @override
+  String get rateApp => 'Az alkalmazás értékelése';
 }

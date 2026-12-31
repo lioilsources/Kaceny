@@ -20,6 +20,8 @@
   "settingsDebug": "调试：判定框和射击",
   "settingsDebugHint": "仅限调试版本。",
   "settingsRestore": "恢复购买",
+  "settingsStats": "匿名统计",
+  "settingsStatsHint": "只统计玩了哪些界面和回合，不含任何可识别你身份的信息。有助于改进游戏。",
   "leaderboardThisPhone": "本机",
   "leaderboardOnline": "在线",
   "leaderboardEmpty": "还没有成绩。快去打鸭子吧！",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "已恢复购买。",
   "skinsThanks": "谢谢！这个皮肤包归你了。",
   "skinsAllTitle": "全部皮肤包",
-  "skinsAllBody": "一次获得全部 {packs} 个皮肤包的 {skins} 款皮肤，约半价。永久拥有，所有设备通用。"
+  "skinsAllBody": "一次获得全部 {packs} 个皮肤包的 {skins} 款皮肤，约半价。永久拥有，所有设备通用。",
+  "rateApp": "为应用评分"
 }

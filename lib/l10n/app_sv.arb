@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: träffytor och skott",
   "settingsDebugHint": "Bara i debugbygge.",
   "settingsRestore": "Återställ köp",
+  "settingsStats": "Anonym statistik",
+  "settingsStatsHint": "Vilka skärmar och rundor som spelas, inget som identifierar dig. Hjälper till att förbättra spelet.",
   "leaderboardThisPhone": "Den här telefonen",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Inga poäng än. Gå och skjut några ankor!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Köpen har återställts.",
   "skinsThanks": "Tack! Paketet är ditt.",
   "skinsAllTitle": "Alla paket",
-  "skinsAllBody": "{skins} skins från alla {packs} paket på en gång, för ungefär halva priset. Dina för alltid, på alla dina enheter."
+  "skinsAllBody": "{skins} skins från alla {packs} paket på en gång, för ungefär halva priset. Dina för alltid, på alla dina enheter.",
+  "rateApp": "Betygsätt appen"
 }

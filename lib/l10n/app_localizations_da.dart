@@ -70,6 +70,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsRestore => 'Gendan køb';
 
   @override
+  String get settingsStats => 'Anonym statistik';
+
+  @override
+  String get settingsStatsHint =>
+      'Hvilke skærme og runder der spilles, intet der identificerer dig. Hjælper med at forbedre spillet.';
+
+  @override
   String get leaderboardThisPhone => 'Denne telefon';
 
   @override
@@ -178,4 +185,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins skins fra alle $packs pakker på én gang, til cirka halv pris. Dine for altid, på alle dine enheder.';
   }
+
+  @override
+  String get rateApp => 'Bedøm appen';
 }

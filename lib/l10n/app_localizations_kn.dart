@@ -70,6 +70,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsRestore => 'ಖರೀದಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ';
 
   @override
+  String get settingsStats => 'ಅನಾಮಧೇಯ ಅಂಕಿಅಂಶಗಳು';
+
+  @override
+  String get settingsStatsHint =>
+      'ಯಾವ ಪರದೆಗಳು ಮತ್ತು ಸುತ್ತುಗಳನ್ನು ಆಡಲಾಗುತ್ತದೆ, ನಿಮ್ಮನ್ನು ಗುರುತಿಸುವ ಯಾವುದೂ ಇಲ್ಲ. ಆಟವನ್ನು ಉತ್ತಮಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.';
+
+  @override
   String get leaderboardThisPhone => 'ಈ ಫೋನ್';
 
   @override
@@ -180,4 +187,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return 'ಎಲ್ಲಾ $packs ಪ್ಯಾಕ್‌ಗಳ $skins ಸ್ಕಿನ್‌ಗಳು ಒಂದೇ ಬಾರಿಗೆ, ಸುಮಾರು ಅರ್ಧ ಬೆಲೆಗೆ. ಎಂದೆಂದಿಗೂ ನಿಮ್ಮವು, ನಿಮ್ಮ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ.';
   }
+
+  @override
+  String get rateApp => 'ಆ್ಯಪ್‌ಗೆ ರೇಟ್ ಮಾಡಿ';
 }

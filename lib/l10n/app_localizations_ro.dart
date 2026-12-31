@@ -70,6 +70,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsRestore => 'Restabilește achizițiile';
 
   @override
+  String get settingsStats => 'Statistici anonime';
+
+  @override
+  String get settingsStatsHint =>
+      'Ce ecrane și runde se joacă, nimic care să te identifice. Ajută la îmbunătățirea jocului.';
+
+  @override
   String get leaderboardThisPhone => 'Acest telefon';
 
   @override
@@ -181,4 +188,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins de skinuri din toate cele $packs pachete deodată, pentru cam jumătate de preț. Ale tale pentru totdeauna, pe toate dispozitivele tale.';
   }
+
+  @override
+  String get rateApp => 'Evaluează aplicația';
 }

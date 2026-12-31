@@ -20,6 +20,8 @@
   "settingsDebug": "Nyahpepijat: kotak kena dan tembakan",
   "settingsDebugHint": "Hanya dalam binaan nyahpepijat.",
   "settingsRestore": "Pulihkan pembelian",
+  "settingsStats": "Statistik tanpa nama",
+  "settingsStatsHint": "Skrin dan pusingan mana yang dimainkan, tiada apa yang mengenal pasti anda. Membantu menambah baik permainan.",
   "leaderboardThisPhone": "Telefon ini",
   "leaderboardOnline": "Dalam talian",
   "leaderboardEmpty": "Belum ada skor. Pergi tembak itik!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Pembelian dipulihkan.",
   "skinsThanks": "Terima kasih! Pek ini milik anda.",
   "skinsAllTitle": "Semua pek",
-  "skinsAllBody": "{skins} kulit daripada semua {packs} pek sekali gus, pada kira-kira separuh harga. Milik anda selamanya, pada semua peranti anda."
+  "skinsAllBody": "{skins} kulit daripada semua {packs} pek sekali gus, pada kira-kira separuh harga. Milik anda selamanya, pada semua peranti anda.",
+  "rateApp": "Nilaikan apl"
 }

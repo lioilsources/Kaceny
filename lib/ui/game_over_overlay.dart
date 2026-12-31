@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../app_services.dart';
 import '../game/kaceny_game.dart';
 import '../services/leaderboard/leaderboard_repository.dart';
+import '../services/review_moments.dart';
 import '../l10n/l10n.dart';
 import 'theme.dart';
 
@@ -59,6 +61,9 @@ class _GameOverOverlayState extends State<GameOverOverlay> {
       _qualifies = qualifies;
       _loading = false;
     });
+    if (result.score > _previousBest) {
+      reviewHappyMoment('new_record');
+    }
   }
 
   @override
@@ -77,6 +82,7 @@ class _GameOverOverlayState extends State<GameOverOverlay> {
       if (initials.isEmpty) {
         initials = '???';
       } else {
+        Telemetry.feature('initials');
         widget.services.settings.initials = initials;
       }
       return widget.services.leaderboard.add(

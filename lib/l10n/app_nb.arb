@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: treffbokser og skudd",
   "settingsDebugHint": "Bare i debug-bygg.",
   "settingsRestore": "Gjenopprett kjøp",
+  "settingsStats": "Anonym statistikk",
+  "settingsStatsHint": "Hvilke skjermer og runder som spilles, ingenting som identifiserer deg. Hjelper med å forbedre spillet.",
   "leaderboardThisPhone": "Denne telefonen",
   "leaderboardOnline": "På nett",
   "leaderboardEmpty": "Ingen poeng ennå. Gå og skyt noen ender!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Kjøpene er gjenopprettet.",
   "skinsThanks": "Takk! Pakken er din.",
   "skinsAllTitle": "Alle pakker",
-  "skinsAllBody": "{skins} skins fra alle {packs} pakkene på én gang, for omtrent halv pris. Dine for alltid, på alle enhetene dine."
+  "skinsAllBody": "{skins} skins fra alle {packs} pakkene på én gang, for omtrent halv pris. Dine for alltid, på alle enhetene dine.",
+  "rateApp": "Vurder appen"
 }

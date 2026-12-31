@@ -70,6 +70,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsRestore => 'Επαναφορά αγορών';
 
   @override
+  String get settingsStats => 'Ανώνυμα στατιστικά';
+
+  @override
+  String get settingsStatsHint =>
+      'Ποιες οθόνες και γύροι παίζονται, τίποτα που να σε αναγνωρίζει. Βοηθά να βελτιωθεί το παιχνίδι.';
+
+  @override
   String get leaderboardThisPhone => 'Αυτό το τηλέφωνο';
 
   @override
@@ -179,4 +186,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins εμφανίσεις από όλα τα $packs πακέτα μαζί, περίπου στη μισή τιμή. Δικές σου για πάντα, σε όλες τις συσκευές σου.';
   }
+
+  @override
+  String get rateApp => 'Αξιολόγηση της εφαρμογής';
 }

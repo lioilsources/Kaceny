@@ -70,6 +70,13 @@ class AppLocalizationsTa extends AppLocalizations {
   String get settingsRestore => 'வாங்கியவற்றை மீட்டமை';
 
   @override
+  String get settingsStats => 'பெயர் குறிப்பிடாத புள்ளிவிவரங்கள்';
+
+  @override
+  String get settingsStatsHint =>
+      'எந்தத் திரைகள், சுற்றுகள் விளையாடப்படுகின்றன, உங்களை அடையாளம் காட்டும் எதுவும் இல்லை. விளையாட்டை மேம்படுத்த உதவுகிறது.';
+
+  @override
   String get leaderboardThisPhone => 'இந்த ஃபோன்';
 
   @override
@@ -180,4 +187,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return 'எல்லா $packs தொகுப்புகளின் $skins ஸ்கின்களும் ஒரே நேரத்தில், ஏறக்குறைய பாதி விலையில். என்றும் உன்னுடையவை, உன் எல்லா சாதனங்களிலும்.';
   }
+
+  @override
+  String get rateApp => 'ஆப்பை மதிப்பிடுங்கள்';
 }

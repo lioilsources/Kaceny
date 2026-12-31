@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxy i strzały",
   "settingsDebugHint": "Tylko w wersji debug.",
   "settingsRestore": "Przywróć zakupy",
+  "settingsStats": "Anonimowe statystyki",
+  "settingsStatsHint": "Jakie ekrany i rundy są grane, nic, co by cię identyfikowało. Pomaga ulepszać grę.",
   "leaderboardThisPhone": "Ten telefon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Brak wyników. Idź postrzelać!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Zakupy przywrócone.",
   "skinsThanks": "Dzięki! Pakiet jest twój.",
   "skinsAllTitle": "Wszystkie pakiety",
-  "skinsAllBody": "{skins} skórek ze wszystkich {packs} pakietów naraz, za mniej więcej połowę ceny. Na zawsze twoje, na wszystkich urządzeniach."
+  "skinsAllBody": "{skins} skórek ze wszystkich {packs} pakietów naraz, za mniej więcej połowę ceny. Na zawsze twoje, na wszystkich urządzeniach.",
+  "rateApp": "Oceń aplikację"
 }

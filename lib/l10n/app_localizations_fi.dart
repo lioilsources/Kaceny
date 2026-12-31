@@ -70,6 +70,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsRestore => 'Palauta ostot';
 
   @override
+  String get settingsStats => 'Anonyymit tilastot';
+
+  @override
+  String get settingsStatsHint =>
+      'Mitä näyttöjä ja kierroksia pelataan, ei mitään, mikä tunnistaa sinut. Auttaa parantamaan peliä.';
+
+  @override
   String get leaderboardThisPhone => 'Tämä puhelin';
 
   @override
@@ -177,4 +184,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins skiniä kaikista $packs paketista kerralla, noin puoleen hintaan. Sinun ikuisesti, kaikilla laitteillasi.';
   }
+
+  @override
+  String get rateApp => 'Arvioi sovellus';
 }

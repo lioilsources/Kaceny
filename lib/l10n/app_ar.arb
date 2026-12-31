@@ -20,6 +20,8 @@
   "settingsDebug": "تصحيح: مناطق الإصابة والطلقات",
   "settingsDebugHint": "في نسخة التصحيح فقط.",
   "settingsRestore": "استعادة المشتريات",
+  "settingsStats": "إحصاءات مجهولة",
+  "settingsStatsHint": "أيّ الشاشات والجولات تُلعَب، دون أي شيء يحدّد هويتك. يساعد في تحسين اللعبة.",
   "leaderboardThisPhone": "هذا الهاتف",
   "leaderboardOnline": "عبر الإنترنت",
   "leaderboardEmpty": "لا نتائج بعد. هيا اصطد بعض البط!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "تمت استعادة المشتريات.",
   "skinsThanks": "شكرًا! الحزمة لك الآن.",
   "skinsAllTitle": "كل الحزم",
-  "skinsAllBody": "كل المظاهر ({skins}) من كل الحزم ({packs}) دفعة واحدة، بنحو نصف السعر. لك إلى الأبد، على جميع أجهزتك."
+  "skinsAllBody": "كل المظاهر ({skins}) من كل الحزم ({packs}) دفعة واحدة، بنحو نصف السعر. لك إلى الأبد، على جميع أجهزتك.",
+  "rateApp": "قيّم التطبيق"
 }

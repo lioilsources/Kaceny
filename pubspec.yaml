@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.12.2
@@ -34,6 +34,13 @@ dependencies:
     sdk: flutter
   intl: any
   in_app_purchase: ^3.2.3
+  # Ol1n Pass: one purchase that unlocks every Ol1n app. On when the build
+  # has the RevenueCat keys, see lib/services/pass_access.dart.
+  ol1n_pass:
+    git:
+      url: https://github.com/lioilsources/Pass.git
+      ref: e50d21dd253cafd61998246baf609991531e6b17
+      path: ol1n_pass
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -43,6 +50,15 @@ dependencies:
   shared_preferences: ^2.5.5
   games_services: ^5.3.0
   vector_math: ^2.2.0
+  ol1n_telemetry:
+    git:
+      url: https://github.com/lioilsources/Ol1nTelemetry.git
+      ref: v0.3.1
+  # Shared review prompt rules (one limit for every ol1n app).
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
 
 dev_dependencies:
   flutter_test:

@@ -1,12 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../app_services.dart';
 import '../game/render/duck_painter.dart';
 import '../game/render/palette.dart';
 import '../game/skins/skin.dart';
 import '../l10n/l10n.dart';
+import '../services/pass_access.dart';
+import '../services/review_moments.dart';
 import '../services/skin_store.dart';
 import 'theme.dart';
 
@@ -68,6 +72,10 @@ class _SkinsScreenState extends State<SkinsScreen> {
   void _onOutcome((String, PurchaseOutcome) outcome) {
     final (pack, result) = outcome;
     final l10n = context.l10n;
+    if (result == PurchaseOutcome.failed) {
+      Telemetry.errorShown('purchase_failed');
+      reviewNegative('purchase_failed');
+    }
     final message = switch (result) {
       PurchaseOutcome.bought => l10n.skinsThanks,
       PurchaseOutcome.restored => l10n.skinsRestoreDone,
@@ -78,25 +86,39 @@ class _SkinsScreenState extends State<SkinsScreen> {
       ..showSnackBar(SnackBar(content: Text(message)));
     final wanted = _wanted;
     if (result == PurchaseOutcome.bought && wanted != null && (wanted.packId == pack || pack == SkinStore.allPacks)) {
-      services.settings.skin = wanted.id;
+      _pick(wanted);
       _wanted = null;
     }
   }
 
-  Future<void> _buy(String packId, {Skin? skin}) async {
+  /// [from] is where the purchase began, for the anonymous statistics:
+  /// a locked skin, a pack header or the all-packs card.
+  Future<void> _buy(String packId, {Skin? skin, required String from}) async {
     services.sfx.ui();
     _wanted = skin;
-    if (!await services.store.buy(packId) && mounted) {
+    if (!await services.store.buy(packId, from: from) && mounted) {
+      Telemetry.errorShown('store_unavailable');
+      reviewNegative('store_unavailable');
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.skinsStoreUnavailable)));
     }
   }
 
-  void _offer(Skin skin, List<Skin> pack) {
+  void _pick(Skin skin) {
+    if (services.settings.skin != skin.id) {
+      Telemetry.feature('skins');
+      Telemetry.track('skin_pick', {'skin': skin.id, 'free': skin.free});
+    }
+    services.settings.skin = skin.id;
+  }
+
+  Future<void> _offer(Skin skin, List<Skin> pack) async {
     services.sfx.ui();
+    Telemetry.lockedTap(skin.packId);
     final locale = Localizations.localeOf(context);
-    showModalBottomSheet<void>(
+    Ol1nLiveOps.paywallView();
+    final buying = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
@@ -126,8 +148,8 @@ class _SkinsScreenState extends State<SkinsScreen> {
                 store: services.store,
                 packId: skin.packId,
                 onPressed: () {
-                  Navigator.of(context).pop();
-                  _buy(skin.packId, skin: skin);
+                  Navigator.of(context).pop(true);
+                  _buy(skin.packId, skin: skin, from: 'skin');
                 },
               ),
             ],
@@ -135,6 +157,9 @@ class _SkinsScreenState extends State<SkinsScreen> {
         ),
       ),
     );
+    if (buying != true) {
+      Ol1nLiveOps.paywallClosed();
+    }
   }
 
   @override
@@ -151,12 +176,14 @@ class _SkinsScreenState extends State<SkinsScreen> {
       appBar: AppBar(
         title: Text(l10n.skinsTitle(Skin.all.length)),
         actions: [
+          PassButton(store: store),
           if (store.supported)
             IconButton(
               tooltip: l10n.skinsRestore,
               icon: const Icon(Icons.restore),
               onPressed: () {
                 services.sfx.ui();
+                Telemetry.feature('restore');
                 store.restore();
               },
             ),
@@ -171,7 +198,10 @@ class _SkinsScreenState extends State<SkinsScreen> {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(12, 16, 12, 0),
                 sliver: SliverToBoxAdapter(
-                  child: _AllPacksCard(store: store, onBuy: () => _buy(SkinStore.allPacks)),
+                  child: _AllPacksCard(
+                    store: store,
+                    onBuy: () => _buy(SkinStore.allPacks, from: 'bundle'),
+                  ),
                 ),
               ),
             for (final MapEntry(key: packId, value: skins) in packs.entries) ...[
@@ -194,7 +224,12 @@ class _SkinsScreenState extends State<SkinsScreen> {
                         _Tag(l10n.skinsOwned, KColors.orange)
                       else ...[
                         const Spacer(),
-                        _BuyButton(store: store, packId: packId, compact: true, onPressed: () => _buy(packId)),
+                        _BuyButton(
+                          store: store,
+                          packId: packId,
+                          compact: true,
+                          onPressed: () => _buy(packId, from: 'pack'),
+                        ),
                       ],
                     ],
                   ),
@@ -224,7 +259,7 @@ class _SkinsScreenState extends State<SkinsScreen> {
                           return;
                         }
                         services.sfx.ui();
-                        settings.skin = skin.id;
+                        _pick(skin);
                       },
                     );
                   },

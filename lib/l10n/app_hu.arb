@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: találati zónák és lövések",
   "settingsDebugHint": "Csak debug buildben.",
   "settingsRestore": "Vásárlások visszaállítása",
+  "settingsStats": "Névtelen statisztika",
+  "settingsStatsHint": "Mely képernyőket és köröket játsszák, semmi, ami azonosítana téged. Segít a játék fejlesztésében.",
   "leaderboardThisPhone": "Ez a telefon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Még nincs eredmény. Irány kacsát lőni!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Vásárlások visszaállítva.",
   "skinsThanks": "Köszönjük! A csomag a tiéd.",
   "skinsAllTitle": "Minden csomag",
-  "skinsAllBody": "{skins} kinézet mind a(z) {packs} csomagból egyszerre, nagyjából fél áron. Örökre a tiéd, minden eszközödön."
+  "skinsAllBody": "{skins} kinézet mind a(z) {packs} csomagból egyszerre, nagyjából fél áron. Örökre a tiéd, minden eszközödön.",
+  "rateApp": "Az alkalmazás értékelése"
 }

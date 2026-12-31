@@ -70,6 +70,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsRestore => 'กู้คืนการซื้อ';
 
   @override
+  String get settingsStats => 'สถิติแบบไม่ระบุตัวตน';
+
+  @override
+  String get settingsStatsHint =>
+      'ดูว่ามีการเล่นหน้าจอและรอบใดบ้าง โดยไม่มีสิ่งที่ระบุตัวตนของคุณ ช่วยปรับปรุงเกม';
+
+  @override
   String get leaderboardThisPhone => 'โทรศัพท์เครื่องนี้';
 
   @override
@@ -175,4 +182,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins สกินจากทั้ง $packs แพ็กในครั้งเดียว ในราคาราวครึ่งหนึ่ง เป็นของคุณตลอดไปในทุกอุปกรณ์';
   }
+
+  @override
+  String get rateApp => 'ให้คะแนนแอป';
 }

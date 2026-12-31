@@ -70,6 +70,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsRestore => 'Satın alımları geri yükle';
 
   @override
+  String get settingsStats => 'Anonim istatistikler';
+
+  @override
+  String get settingsStatsHint =>
+      'Hangi ekranların ve turların oynandığı, seni tanımlayan hiçbir şey yok. Oyunu geliştirmeye yardımcı olur.';
+
+  @override
   String get leaderboardThisPhone => 'Bu telefon';
 
   @override
@@ -178,4 +185,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$packs paketin tamamından $skins görünüm bir arada, yaklaşık yarı fiyatına. Sonsuza kadar senin, tüm cihazlarında.';
   }
+
+  @override
+  String get rateApp => 'Uygulamayı değerlendir';
 }

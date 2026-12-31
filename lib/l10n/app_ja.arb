@@ -20,6 +20,8 @@
   "settingsDebug": "デバッグ：当たり判定と射撃",
   "settingsDebugHint": "デバッグビルドのみ。",
   "settingsRestore": "購入を復元",
+  "settingsStats": "匿名の統計",
+  "settingsStatsHint": "どの画面やラウンドが遊ばれたかのみで、あなたを特定する情報は含まれません。ゲームの改善に役立ちます。",
   "leaderboardThisPhone": "この端末",
   "leaderboardOnline": "オンライン",
   "leaderboardEmpty": "まだスコアがありません。カモを撃ちに行こう！",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "購入を復元しました。",
   "skinsThanks": "ありがとう！パックはあなたのものです。",
   "skinsAllTitle": "全パック",
-  "skinsAllBody": "全{packs}パックのスキン{skins}種類をまとめて、約半額で。ずっとあなたのもの、すべての端末で使えます。"
+  "skinsAllBody": "全{packs}パックのスキン{skins}種類をまとめて、約半額で。ずっとあなたのもの、すべての端末で使えます。",
+  "rateApp": "アプリを評価する"
 }

@@ -71,6 +71,13 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settingsRestore => 'വാങ്ങലുകൾ പുനഃസ്ഥാപിക്കുക';
 
   @override
+  String get settingsStats => 'അജ്ഞാത സ്ഥിതിവിവരക്കണക്കുകൾ';
+
+  @override
+  String get settingsStatsHint =>
+      'ഏതൊക്കെ സ്ക്രീനുകളും റൗണ്ടുകളും കളിക്കുന്നു, നിങ്ങളെ തിരിച്ചറിയുന്ന ഒന്നുമില്ല. ഗെയിം മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നു.';
+
+  @override
   String get leaderboardThisPhone => 'ഈ ഫോൺ';
 
   @override
@@ -181,4 +188,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return 'എല്ലാ $packs പായ്ക്കുകളിലെയും $skins സ്കിനുകൾ ഒറ്റയടിക്ക്, ഏകദേശം പകുതി വിലയ്ക്ക്. എന്നും നിങ്ങളുടേത്, നിങ്ങളുടെ എല്ലാ ഉപകരണങ്ങളിലും.';
   }
+
+  @override
+  String get rateApp => 'ആപ്പിനെ റേറ്റ് ചെയ്യുക';
 }

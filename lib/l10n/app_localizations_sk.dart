@@ -70,6 +70,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get settingsRestore => 'Obnoviť nákupy';
 
   @override
+  String get settingsStats => 'Anonymné štatistiky';
+
+  @override
+  String get settingsStatsHint =>
+      'Aké obrazovky a kolá sa hrajú, nič, čo by ťa identifikovalo. Pomáha vylepšiť hru.';
+
+  @override
   String get leaderboardThisPhone => 'Tento telefón';
 
   @override
@@ -179,4 +186,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins skinov zo všetkých $packs balíčkov naraz, zhruba za polovicu. Navždy tvoje, na všetkých zariadeniach.';
   }
+
+  @override
+  String get rateApp => 'Ohodnotiť aplikáciu';
 }

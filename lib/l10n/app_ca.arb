@@ -20,6 +20,8 @@
   "settingsDebug": "Depuració: zones d’impacte i trets",
   "settingsDebugHint": "Només en la compilació de depuració.",
   "settingsRestore": "Restaura les compres",
+  "settingsStats": "Estadístiques anònimes",
+  "settingsStatsHint": "Quines pantalles i rondes es juguen, res que t'identifiqui. Ajuda a millorar el joc.",
   "leaderboardThisPhone": "Aquest telèfon",
   "leaderboardOnline": "En línia",
   "leaderboardEmpty": "Encara no hi ha puntuacions. Vés a disparar ànecs!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "S’han restaurat les compres.",
   "skinsThanks": "Gràcies! El paquet és teu.",
   "skinsAllTitle": "Tots els paquets",
-  "skinsAllBody": "{skins} aparences de tots els {packs} paquets alhora, per la meitat del preu, més o menys. Teves per sempre, a tots els teus dispositius."
+  "skinsAllBody": "{skins} aparences de tots els {packs} paquets alhora, per la meitat del preu, més o menys. Teves per sempre, a tots els teus dispositius.",
+  "rateApp": "Valora l'app"
 }

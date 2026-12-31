@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxuri și focuri",
   "settingsDebugHint": "Doar în build-ul de debug.",
   "settingsRestore": "Restabilește achizițiile",
+  "settingsStats": "Statistici anonime",
+  "settingsStatsHint": "Ce ecrane și runde se joacă, nimic care să te identifice. Ajută la îmbunătățirea jocului.",
   "leaderboardThisPhone": "Acest telefon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Încă nu sunt scoruri. Du-te să împuști niște rațe!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Achizițiile au fost restabilite.",
   "skinsThanks": "Mulțumim! Pachetul e al tău.",
   "skinsAllTitle": "Toate pachetele",
-  "skinsAllBody": "{skins} de skinuri din toate cele {packs} pachete deodată, pentru cam jumătate de preț. Ale tale pentru totdeauna, pe toate dispozitivele tale."
+  "skinsAllBody": "{skins} de skinuri din toate cele {packs} pachete deodată, pentru cam jumătate de preț. Ale tale pentru totdeauna, pe toate dispozitivele tale.",
+  "rateApp": "Evaluează aplicația"
 }

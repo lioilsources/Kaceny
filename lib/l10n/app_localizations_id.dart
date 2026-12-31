@@ -70,6 +70,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsRestore => 'Pulihkan pembelian';
 
   @override
+  String get settingsStats => 'Statistik anonim';
+
+  @override
+  String get settingsStatsHint =>
+      'Layar dan ronde mana yang dimainkan, tanpa hal yang mengidentifikasi kamu. Membantu menyempurnakan permainan.';
+
+  @override
   String get leaderboardThisPhone => 'Ponsel ini';
 
   @override
@@ -176,4 +183,7 @@ class AppLocalizationsId extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins skin dari semua $packs paket sekaligus, sekitar setengah harga. Milikmu selamanya, di semua perangkatmu.';
   }
+
+  @override
+  String get rateApp => 'Beri nilai aplikasi';
 }

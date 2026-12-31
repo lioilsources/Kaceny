@@ -20,6 +20,8 @@
   "settingsDebug": "디버그: 히트박스와 사격",
   "settingsDebugHint": "디버그 빌드 전용.",
   "settingsRestore": "구매 복원",
+  "settingsStats": "익명 통계",
+  "settingsStatsHint": "어떤 화면과 라운드를 플레이하는지만 확인하며, 사용자를 식별하는 정보는 없어요. 게임 개선에 도움이 돼요.",
   "leaderboardThisPhone": "이 기기",
   "leaderboardOnline": "온라인",
   "leaderboardEmpty": "아직 점수가 없어요. 오리 사냥을 떠나 보세요!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "구매를 복원했어요.",
   "skinsThanks": "감사합니다! 팩이 이제 당신 것이에요.",
   "skinsAllTitle": "모든 팩",
-  "skinsAllBody": "{packs}개 팩의 스킨 {skins}개를 한 번에, 약 절반 가격으로. 영원히 내 것, 모든 기기에서."
+  "skinsAllBody": "{packs}개 팩의 스킨 {skins}개를 한 번에, 약 절반 가격으로. 영원히 내 것, 모든 기기에서.",
+  "rateApp": "앱 평가하기"
 }

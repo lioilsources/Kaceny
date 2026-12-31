@@ -20,6 +20,8 @@
   "settingsDebug": "ניפוי באגים: אזורי פגיעה ויריות",
   "settingsDebugHint": "רק בגרסת ניפוי באגים.",
   "settingsRestore": "שחזור רכישות",
+  "settingsStats": "סטטיסטיקות אנונימיות",
+  "settingsStatsHint": "אילו מסכים וסבבים משוחקים, שום דבר שמזהה אותך. עוזר לשפר את המשחק.",
   "leaderboardThisPhone": "הטלפון הזה",
   "leaderboardOnline": "מקוון",
   "leaderboardEmpty": "עדיין אין תוצאות. לך לירות בכמה ברווזים!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "הרכישות שוחזרו.",
   "skinsThanks": "תודה! החבילה שלך.",
   "skinsAllTitle": "כל החבילות",
-  "skinsAllBody": "{skins} סקינים מכל {packs} החבילות בבת אחת, בערך בחצי מחיר. שלך לתמיד, בכל המכשירים שלך."
+  "skinsAllBody": "{skins} סקינים מכל {packs} החבילות בבת אחת, בערך בחצי מחיר. שלך לתמיד, בכל המכשירים שלך.",
+  "rateApp": "דירוג האפליקציה"
 }

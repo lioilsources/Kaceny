@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxes e tiros",
   "settingsDebugHint": "Só na versão de debug.",
   "settingsRestore": "Restaurar compras",
+  "settingsStats": "Estatísticas anónimas",
+  "settingsStatsHint": "Que ecrãs e rondas são jogados, nada que te identifique. Ajuda a melhorar o jogo.",
   "leaderboardThisPhone": "Este telemóvel",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Ainda sem pontuações. Vai caçar uns patos!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Compras restauradas.",
   "skinsThanks": "Obrigado! O pacote é teu.",
   "skinsAllTitle": "Todos os pacotes",
-  "skinsAllBody": "{skins} skins de todos os {packs} pacotes de uma vez, por cerca de metade do preço. Tuas para sempre, em todos os teus dispositivos."
+  "skinsAllBody": "{skins} skins de todos os {packs} pacotes de uma vez, por cerca de metade do preço. Tuas para sempre, em todos os teus dispositivos.",
+  "rateApp": "Avaliar a app"
 }

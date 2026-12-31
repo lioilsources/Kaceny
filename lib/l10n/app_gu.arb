@@ -20,6 +20,8 @@
   "settingsDebug": "ડીબગ: હિટબૉક્સ અને શૉટ",
   "settingsDebugHint": "ફક્ત ડીબગ બિલ્ડમાં.",
   "settingsRestore": "ખરીદી પુનઃસ્થાપિત કરો",
+  "settingsStats": "અનામી આંકડા",
+  "settingsStatsHint": "કઈ સ્ક્રીન અને રાઉન્ડ રમાય છે, તમને ઓળખાવે તેવું કંઈ નહીં. રમત સુધારવામાં મદદ કરે છે.",
   "leaderboardThisPhone": "આ ફોન",
   "leaderboardOnline": "ઓનલાઇન",
   "leaderboardEmpty": "હજી કોઈ સ્કોર નથી. ચાલો, થોડાં બતક પાડો!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "ખરીદી પુનઃસ્થાપિત થઈ.",
   "skinsThanks": "આભાર! પૅક હવે તમારું છે.",
   "skinsAllTitle": "બધાં પૅક",
-  "skinsAllBody": "બધાં {packs} પૅકની {skins} સ્કિન એકસાથે, લગભગ અડધી કિંમતે. હંમેશ માટે તમારી, તમારાં બધાં ઉપકરણો પર."
+  "skinsAllBody": "બધાં {packs} પૅકની {skins} સ્કિન એકસાથે, લગભગ અડધી કિંમતે. હંમેશ માટે તમારી, તમારાં બધાં ઉપકરણો પર.",
+  "rateApp": "એપને રેટ કરો"
 }

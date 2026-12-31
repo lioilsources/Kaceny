@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: zone pogotka i hici",
   "settingsDebugHint": "Samo u debug verziji.",
   "settingsRestore": "Vrati kupnje",
+  "settingsStats": "Anonimna statistika",
+  "settingsStatsHint": "Koji se zasloni i runde igraju, ništa što te identificira. Pomaže poboljšati igru.",
   "leaderboardThisPhone": "Ovaj telefon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Još nema rezultata. Idi pucati na patke!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Kupnje su vraćene.",
   "skinsThanks": "Hvala! Paket je tvoj.",
   "skinsAllTitle": "Svi paketi",
-  "skinsAllBody": "{skins} izgleda iz svih {packs} paketa odjednom, za otprilike pola cijene. Tvoji zauvijek, na svim tvojim uređajima."
+  "skinsAllBody": "{skins} izgleda iz svih {packs} paketa odjednom, za otprilike pola cijene. Tvoji zauvijek, na svim tvojim uređajima.",
+  "rateApp": "Ocijeni aplikaciju"
 }

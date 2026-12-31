@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxen en schoten",
   "settingsDebugHint": "Alleen in een debugbuild.",
   "settingsRestore": "Aankopen herstellen",
+  "settingsStats": "Anonieme statistieken",
+  "settingsStatsHint": "Welke schermen en rondes worden gespeeld, niets wat jou identificeert. Helpt om het spel te verbeteren.",
   "leaderboardThisPhone": "Deze telefoon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Nog geen scores. Ga eenden schieten!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Aankopen hersteld.",
   "skinsThanks": "Bedankt! Het pakket is van jou.",
   "skinsAllTitle": "Alle pakketten",
-  "skinsAllBody": "{skins} skins uit alle {packs} pakketten tegelijk, voor ongeveer de helft van de prijs. Voor altijd van jou, op al je apparaten."
+  "skinsAllBody": "{skins} skins uit alle {packs} pakketten tegelijk, voor ongeveer de helft van de prijs. Voor altijd van jou, op al je apparaten.",
+  "rateApp": "Beoordeel de app"
 }

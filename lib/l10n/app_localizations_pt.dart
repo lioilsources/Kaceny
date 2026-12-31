@@ -70,6 +70,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsRestore => 'Restaurar compras';
 
   @override
+  String get settingsStats => 'Estatísticas anônimas';
+
+  @override
+  String get settingsStatsHint =>
+      'Quais telas e rodadas são jogadas, nada que identifique você. Ajuda a melhorar o jogo.';
+
+  @override
   String get leaderboardThisPhone => 'Este celular';
 
   @override
@@ -177,6 +184,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins skins de todos os $packs pacotes de uma vez, por mais ou menos metade do preço. Suas para sempre, em todos os seus aparelhos.';
   }
+
+  @override
+  String get rateApp => 'Avaliar o app';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -243,6 +253,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settingsRestore => 'Restaurar compras';
+
+  @override
+  String get settingsStats => 'Estatísticas anónimas';
+
+  @override
+  String get settingsStatsHint =>
+      'Que ecrãs e rondas são jogados, nada que te identifique. Ajuda a melhorar o jogo.';
 
   @override
   String get leaderboardThisPhone => 'Este telemóvel';
@@ -353,4 +370,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String skinsAllBody(int skins, int packs) {
     return '$skins skins de todos os $packs pacotes de uma vez, por cerca de metade do preço. Tuas para sempre, em todos os teus dispositivos.';
   }
+
+  @override
+  String get rateApp => 'Avaliar a app';
 }

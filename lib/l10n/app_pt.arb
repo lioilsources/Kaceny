@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxes e tiros",
   "settingsDebugHint": "Só na build de debug.",
   "settingsRestore": "Restaurar compras",
+  "settingsStats": "Estatísticas anônimas",
+  "settingsStatsHint": "Quais telas e rodadas são jogadas, nada que identifique você. Ajuda a melhorar o jogo.",
   "leaderboardThisPhone": "Este celular",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Nenhuma pontuação ainda. Vá caçar uns patos!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Compras restauradas.",
   "skinsThanks": "Valeu! O pacote é seu.",
   "skinsAllTitle": "Todos os pacotes",
-  "skinsAllBody": "{skins} skins de todos os {packs} pacotes de uma vez, por mais ou menos metade do preço. Suas para sempre, em todos os seus aparelhos."
+  "skinsAllBody": "{skins} skins de todos os {packs} pacotes de uma vez, por mais ou menos metade do preço. Suas para sempre, em todos os seus aparelhos.",
+  "rateApp": "Avaliar o app"
 }

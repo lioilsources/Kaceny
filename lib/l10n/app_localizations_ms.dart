@@ -70,6 +70,13 @@ class AppLocalizationsMs extends AppLocalizations {
   String get settingsRestore => 'Pulihkan pembelian';
 
   @override
+  String get settingsStats => 'Statistik tanpa nama';
+
+  @override
+  String get settingsStatsHint =>
+      'Skrin dan pusingan mana yang dimainkan, tiada apa yang mengenal pasti anda. Membantu menambah baik permainan.';
+
+  @override
   String get leaderboardThisPhone => 'Telefon ini';
 
   @override
@@ -176,4 +183,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '$skins kulit daripada semua $packs pek sekali gus, pada kira-kira separuh harga. Milik anda selamanya, pada semua peranti anda.';
   }
+
+  @override
+  String get rateApp => 'Nilaikan apl';
 }

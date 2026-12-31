@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../game/skins/skin.dart';
@@ -42,6 +43,9 @@ class SkinStore extends ChangeNotifier {
   StreamSubscription<List<PurchaseDetails>>? _sub;
   final _outcomes = StreamController<(String, PurchaseOutcome)>.broadcast();
 
+  /// The purchase on screen, for the anonymous statistics.
+  TelemetryFlow? _flow;
+
   /// Platforms where packs are actually sold.
   bool get supported =>
       !testerUnlock &&
@@ -57,7 +61,28 @@ class SkinStore extends ChangeNotifier {
   /// Finished purchases and restores, as (packId, outcome).
   Stream<(String, PurchaseOutcome)> get outcomes => _outcomes.stream;
 
-  bool ownsPack(String packId) => !supported || _owned.contains(packId) || _owned.contains(allPacks);
+  bool ownsPack(String packId) => !supported || hasPass || _owned.contains(packId) || _owned.contains(allPacks);
+
+  ValueListenable<bool>? _pass;
+  Future<void> Function()? _restorePass;
+
+  /// The player owns Ol1n Pass, which unlocks every pack while it lasts.
+  /// Never cached here: the Pass package keeps its own cache, and a refunded
+  /// Pass takes the packs back.
+  bool get hasPass => _pass?.value ?? false;
+
+  /// Makes Ol1n Pass a second way to own every pack, and [restore] part of
+  /// Restore Purchases.
+  void attachPass(ValueListenable<bool> hasPass, {Future<void> Function()? restore}) {
+    _pass?.removeListener(notifyListeners);
+    _pass = hasPass..addListener(notifyListeners);
+    _restorePass = restore;
+    notifyListeners();
+  }
+
+  /// Ol1n Pass products belong to RevenueCat, which finishes their
+  /// transactions; the game neither grants nor completes them.
+  static bool isPassProduct(String id) => id.startsWith('com.ol1n.pass.') || id.startsWith('pass_');
 
   /// Nothing left to sell: the bundle or every pack on its own.
   bool get ownsEverything => ownsPack(allPacks) || paidPacks.every(ownsPack);
@@ -99,11 +124,19 @@ class SkinStore extends ChangeNotifier {
   }
 
   /// Opens the store's purchase sheet; false when it could not be shown.
-  Future<bool> buy(String packId) async {
+  /// [from] says where it was asked for (anonymous statistics).
+  Future<bool> buy(String packId, {String from = 'pack'}) async {
     final details = _products[productId(packId)];
-    if (!supported || ownsPack(packId) || _pendingPack != null || details == null) {
+    if (!supported || ownsPack(packId) || _pendingPack != null) {
       return false;
     }
+    final flow = Telemetry.flow('purchase', {'pack': packId, 'from': from});
+    if (details == null) {
+      // The store has not answered (offline, products missing).
+      flow.end('unavailable', {'pack': packId});
+      return false;
+    }
+    _flow = flow;
     _pendingPack = packId;
     notifyListeners();
     try {
@@ -113,9 +146,18 @@ class SkinStore extends ChangeNotifier {
     } catch (error) {
       debugPrint('Kačeny: purchase did not start: $error');
     }
+    _endFlow(packId, 'error');
     _pendingPack = null;
     notifyListeners();
     return false;
+  }
+
+  void _endFlow(String packId, String result) {
+    final flow = _flow;
+    _flow = null;
+    if (flow != null && !flow.ended) {
+      flow.end(result, {'pack': packId});
+    }
   }
 
   /// Re-delivers past purchases (new device, reinstall). App Review wants
@@ -123,6 +165,11 @@ class SkinStore extends ChangeNotifier {
   Future<void> restore() async {
     if (!supported) {
       return;
+    }
+    try {
+      await _restorePass?.call();
+    } catch (error) {
+      debugPrint('Kačeny: Pass restore failed: $error');
     }
     try {
       await InAppPurchase.instance.restorePurchases();
@@ -134,6 +181,9 @@ class SkinStore extends ChangeNotifier {
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     var changed = false;
     for (final purchase in purchases) {
+      if (isPassProduct(purchase.productID)) {
+        continue;
+      }
       final pack = _packFor(purchase.productID);
       switch (purchase.status) {
         case PurchaseStatus.purchased:
@@ -156,6 +206,11 @@ class SkinStore extends ChangeNotifier {
           break;
       }
       if (pack != null && pack == _pendingPack && purchase.status != PurchaseStatus.pending) {
+        _endFlow(pack, switch (purchase.status) {
+          PurchaseStatus.purchased || PurchaseStatus.restored => 'ok',
+          PurchaseStatus.canceled => 'cancel',
+          _ => 'error',
+        });
         _pendingPack = null;
       }
       if (purchase.pendingCompletePurchase) {
@@ -180,6 +235,7 @@ class SkinStore extends ChangeNotifier {
 
   @override
   void dispose() {
+    _pass?.removeListener(notifyListeners);
     _sub?.cancel();
     _outcomes.close();
     super.dispose();

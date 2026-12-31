@@ -20,6 +20,8 @@
   "settingsDebug": "除錯：判定範圍與射擊",
   "settingsDebugHint": "僅限除錯版本。",
   "settingsRestore": "恢復購買項目",
+  "settingsStats": "匿名統計",
+  "settingsStatsHint": "只統計玩了哪些畫面和回合，不含任何可識別你身分的資訊。有助於改進遊戲。",
   "leaderboardThisPhone": "這支手機",
   "leaderboardOnline": "線上",
   "leaderboardEmpty": "還沒有成績。快去打鴨子吧！",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "已恢復購買項目。",
   "skinsThanks": "謝謝！這個造型包是你的了。",
   "skinsAllTitle": "全部造型包",
-  "skinsAllBody": "一次取得全部 {packs} 個造型包的 {skins} 款造型，約半價。永久擁有，所有裝置通用。"
+  "skinsAllBody": "一次取得全部 {packs} 個造型包的 {skins} 款造型，約半價。永久擁有，所有裝置通用。",
+  "rateApp": "為應用程式評分"
 }

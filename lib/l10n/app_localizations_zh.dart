@@ -69,6 +69,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsRestore => '恢复购买';
 
   @override
+  String get settingsStats => '匿名统计';
+
+  @override
+  String get settingsStatsHint => '只统计玩了哪些界面和回合，不含任何可识别你身份的信息。有助于改进游戏。';
+
+  @override
   String get leaderboardThisPhone => '本机';
 
   @override
@@ -171,6 +177,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return '一次获得全部 $packs 个皮肤包的 $skins 款皮肤，约半价。永久拥有，所有设备通用。';
   }
+
+  @override
+  String get rateApp => '为应用评分';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -236,6 +245,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsRestore => '恢復購買項目';
+
+  @override
+  String get settingsStats => '匿名統計';
+
+  @override
+  String get settingsStatsHint => '只統計玩了哪些畫面和回合，不含任何可識別你身分的資訊。有助於改進遊戲。';
 
   @override
   String get leaderboardThisPhone => '這支手機';
@@ -340,4 +355,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String skinsAllBody(int skins, int packs) {
     return '一次取得全部 $packs 個造型包的 $skins 款造型，約半價。永久擁有，所有裝置通用。';
   }
+
+  @override
+  String get rateApp => '為應用程式評分';
 }

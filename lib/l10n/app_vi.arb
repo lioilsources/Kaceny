@@ -20,6 +20,8 @@
   "settingsDebug": "Gỡ lỗi: vùng trúng và phát bắn",
   "settingsDebugHint": "Chỉ có trong bản gỡ lỗi.",
   "settingsRestore": "Khôi phục giao dịch mua",
+  "settingsStats": "Thống kê ẩn danh",
+  "settingsStatsHint": "Những màn hình và vòng nào được chơi, không có gì nhận dạng bạn. Giúp cải thiện trò chơi.",
   "leaderboardThisPhone": "Điện thoại này",
   "leaderboardOnline": "Trực tuyến",
   "leaderboardEmpty": "Chưa có điểm nào. Đi bắn vịt thôi!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Đã khôi phục giao dịch mua.",
   "skinsThanks": "Cảm ơn bạn! Gói này là của bạn.",
   "skinsAllTitle": "Tất cả các gói",
-  "skinsAllBody": "{skins} giao diện từ cả {packs} gói cùng lúc, với khoảng nửa giá. Của bạn mãi mãi, trên mọi thiết bị."
+  "skinsAllBody": "{skins} giao diện từ cả {packs} gói cùng lúc, với khoảng nửa giá. Của bạn mãi mãi, trên mọi thiết bị.",
+  "rateApp": "Đánh giá ứng dụng"
 }

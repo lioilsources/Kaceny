@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: območja zadetkov in streli",
   "settingsDebugHint": "Samo v razhroščevalni različici.",
   "settingsRestore": "Obnovi nakupe",
+  "settingsStats": "Anonimna statistika",
+  "settingsStatsHint": "Kateri zasloni in krogi se igrajo, nič, kar bi te identificiralo. Pomaga izboljšati igro.",
   "leaderboardThisPhone": "Ta telefon",
   "leaderboardOnline": "Na spletu",
   "leaderboardEmpty": "Še ni rezultatov. Pojdi streljat race!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Nakupi so obnovljeni.",
   "skinsThanks": "Hvala! Paket je tvoj.",
   "skinsAllTitle": "Vsi paketi",
-  "skinsAllBody": "{skins} videzov iz vseh {packs} paketov naenkrat, za približno polovično ceno. Tvoji za vedno, na vseh tvojih napravah."
+  "skinsAllBody": "{skins} videzov iz vseh {packs} paketov naenkrat, za približno polovično ceno. Tvoji za vedno, na vseh tvojih napravah.",
+  "rateApp": "Oceni aplikacijo"
 }

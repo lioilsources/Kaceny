@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: Hitboxen und Schüsse",
   "settingsDebugHint": "Nur im Debug-Build.",
   "settingsRestore": "Käufe wiederherstellen",
+  "settingsStats": "Anonyme Statistik",
+  "settingsStatsHint": "Welche Bildschirme und Runden gespielt werden, nichts, was dich identifiziert. Hilft, das Spiel zu verbessern.",
   "leaderboardThisPhone": "Dieses Handy",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Noch keine Punkte. Los, ab auf Entenjagd!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Käufe wiederhergestellt.",
   "skinsThanks": "Danke! Das Paket gehört dir.",
   "skinsAllTitle": "Alle Pakete",
-  "skinsAllBody": "{skins} Skins aus allen {packs} Paketen auf einmal, für etwa den halben Preis. Für immer deins, auf all deinen Geräten."
+  "skinsAllBody": "{skins} Skins aus allen {packs} Paketen auf einmal, für etwa den halben Preis. Für immer deins, auf all deinen Geräten.",
+  "rateApp": "App bewerten"
 }

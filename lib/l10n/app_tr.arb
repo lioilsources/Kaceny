@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: isabet alanları ve atışlar",
   "settingsDebugHint": "Yalnızca debug sürümünde.",
   "settingsRestore": "Satın alımları geri yükle",
+  "settingsStats": "Anonim istatistikler",
+  "settingsStatsHint": "Hangi ekranların ve turların oynandığı, seni tanımlayan hiçbir şey yok. Oyunu geliştirmeye yardımcı olur.",
   "leaderboardThisPhone": "Bu telefon",
   "leaderboardOnline": "Çevrimiçi",
   "leaderboardEmpty": "Henüz skor yok. Hadi biraz ördek vur!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Satın alımlar geri yüklendi.",
   "skinsThanks": "Teşekkürler! Paket artık senin.",
   "skinsAllTitle": "Tüm paketler",
-  "skinsAllBody": "{packs} paketin tamamından {skins} görünüm bir arada, yaklaşık yarı fiyatına. Sonsuza kadar senin, tüm cihazlarında."
+  "skinsAllBody": "{packs} paketin tamamından {skins} görünüm bir arada, yaklaşık yarı fiyatına. Sonsuza kadar senin, tüm cihazlarında.",
+  "rateApp": "Uygulamayı değerlendir"
 }

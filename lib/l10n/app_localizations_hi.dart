@@ -70,6 +70,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsRestore => 'ख़रीदारी बहाल करें';
 
   @override
+  String get settingsStats => 'गुमनाम आँकड़े';
+
+  @override
+  String get settingsStatsHint =>
+      'कौन-सी स्क्रीन और राउंड खेले जाते हैं, ऐसा कुछ नहीं जो आपकी पहचान बताए। गेम को बेहतर बनाने में मदद करता है।';
+
+  @override
   String get leaderboardThisPhone => 'यह फ़ोन';
 
   @override
@@ -180,4 +187,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String skinsAllBody(int skins, int packs) {
     return 'सभी $packs पैक की $skins स्किन एक साथ, लगभग आधी क़ीमत में. हमेशा के लिए आपकी, आपके सभी डिवाइस पर.';
   }
+
+  @override
+  String get rateApp => 'ऐप को रेट करें';
 }

@@ -24,6 +24,9 @@
   "settingsDebug": "Debug: hitboxes and shots",
   "settingsDebugHint": "Debug build only.",
   "settingsRestore": "Restore purchases",
+  "settingsStats": "Anonymous statistics",
+  "@settingsStats": {"description": "Settings switch: anonymous usage statistics on or off. Shown only in builds that can send them."},
+  "settingsStatsHint": "Which screens and rounds are played, nothing that identifies you. Helps improve the game.",
   "leaderboardThisPhone": "This phone",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "No scores yet. Go shoot some ducks!",
@@ -65,5 +68,9 @@
   "skinsAllTitle": "All packs",
   "@skinsAllTitle": {"description": "Card above the packs that sells every paid pack in one purchase."},
   "skinsAllBody": "{skins} skins from all {packs} packs at once, for about half the price. Yours forever, on all your devices.",
-  "@skinsAllBody": {"placeholders": {"skins": {"type": "int"}, "packs": {"type": "int"}}}
+  "@skinsAllBody": {"placeholders": {"skins": {"type": "int"}, "packs": {"type": "int"}}},
+  "rateApp": "Rate the app",
+  "@rateApp": {
+    "description": "Settings row that opens the app page in the App Store or Google Play to rate it"
+  }
 }

@@ -20,6 +20,8 @@
   "settingsDebug": "Debug: hitboxy a výstřely",
   "settingsDebugHint": "Jen v debug buildu.",
   "settingsRestore": "Obnovit nákupy",
+  "settingsStats": "Anonymní statistiky",
+  "settingsStatsHint": "Jaké obrazovky a kola se hrají, nic, co by tě identifikovalo. Pomáhá vylepšit hru.",
   "leaderboardThisPhone": "Tento telefon",
   "leaderboardOnline": "Online",
   "leaderboardEmpty": "Zatím žádné skóre. Jdi střílet!",
@@ -48,5 +50,6 @@
   "skinsRestoreDone": "Nákupy obnoveny.",
   "skinsThanks": "Díky! Balíček je tvůj.",
   "skinsAllTitle": "Všechny balíčky",
-  "skinsAllBody": "{skins} skinů ze všech {packs} balíčků najednou, zhruba za polovinu. Navždy tvoje, na všech zařízeních."
+  "skinsAllBody": "{skins} skinů ze všech {packs} balíčků najednou, zhruba za polovinu. Navždy tvoje, na všech zařízeních.",
+  "rateApp": "Ohodnotit appku"
 }
